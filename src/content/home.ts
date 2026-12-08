@@ -4,7 +4,6 @@ export const nav = [
   { href: '/features', label: 'Features' },
   { href: '/how-it-works', label: 'How It Works' },
   { href: '/security', label: 'Security & Compliance' },
-  { href: '/compare', label: 'Compare' },
 ]
 
 export const pains = [

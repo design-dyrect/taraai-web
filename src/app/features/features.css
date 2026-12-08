@@ -1,0 +1,126 @@
+/* =========================================================
+   Features page (v6): hero, sticky feature menu, alternating
+   text + visual sections, tables, platform, comparison.
+   Ink, greys and white. One entrance motion per visual.
+   ========================================================= */
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Scenes (cards follow the home overlay style) ---------- */
+.fx-stage { position: relative; aspect-ratio: 5 / 4; display: grid; place-items: center; padding: 24px; border-radius: 24px; overflow: hidden;
+  background: radial-gradient(120% 90% at 20% 10%, #ffffff 0%, var(--band-hero) 55%, #dfe4ec 100%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 40px 80px -40px rgba(15,15,15,0.3); }
+.fx-stage .fx-card { width: min(410px, 100%); gap: 14px; padding: 22px; font-size: 15.5px; transform: translateY(16px); opacity: 0; transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.fx-stage.is-shown .fx-card { opacity: 1; transform: none; }
+.fx-stage .ov-who b { font-size: 15px; }
+.fx-stage .ov-title { font-size: 16px; }
+.fx-ticks { display: grid; gap: 10px; }
+.fx-stage .fx-ticks { gap: 12px; }
+.fx-rows { display: grid; }
+.fx-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(10,10,10,0.07); }
+.fx-row small { font-size: 13px; color: var(--ink-3); }
+.fx-row b { font-size: 15px; }
+.fx-status--outline { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.fx-stage .ov-status { font-size: 14px; padding: 10px 12px; }
+.fx-alert { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 10px 12px; border-radius: 10px; background: var(--paper-2); box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 700; }
+.fx-rule { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--paper-2); font-weight: 700; font-size: 14px; }
+.fx-queue .qrow { font-size: 14.5px; padding: 11px 0; }
+.fx-queue .qstat { font-size: 12.5px; }
+.fx-esc { display: grid; gap: 4px; }
+.fx-esc b { font-size: 17px; }
+.fx-esc small { font-size: 13px; color: var(--ink-3); }
+.fx-bars { display: grid; gap: 12px; }
+.fx-bars li { display: grid; grid-template-columns: 110px 1fr 28px; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+.fx-bars i { display: block; height: 12px; width: var(--w); border-radius: 999px; background: #c4c8cf; transition: width 900ms var(--ease-out); }
+.fx-bars li.is-top i { background: var(--ink); }
+.fx-bars em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .fx-stage .fx-card { opacity: 1; transform: none; transition: none; } }
+@media (max-width: 520px) { .fx-stage { aspect-ratio: auto; min-height: 340px; padding: 18px; } .fx-bars li { grid-template-columns: 96px 1fr 24px; } }
+.fx-hero .ov-card, .fx-ts .ov-card { width: 260px; }
+
+/* ---------- Platform ---------- */
+.fplat { display: grid; gap: 20px; }
+@media (min-width: 640px) { .fplat { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .fplat { grid-template-columns: repeat(3, 1fr); } }
+.fplat li { display: grid; gap: 6px; align-content: start; padding: 26px; border-radius: 20px; background: #fff; box-shadow: var(--shadow); }
+.fplat .icon-tile { margin-bottom: 10px; }
+.fplat h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.fplat p { font-size: 15.5px; color: var(--ink-2); line-height: 1.5; }
+
+/* ---------- Rules-based vs AI agent ---------- */
+.rvs { max-width: 1000px; margin: 0 auto; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: var(--shadow); }
+.rvs__head, .rvs__row { display: grid; grid-template-columns: 1fr 1fr; }
+.rvs__h { padding: 16px 22px; font-size: 15px; font-weight: 700; background: var(--band); color: var(--ink-2); }
+.rvs__h--tara { background: var(--ink); color: #fff; }
+.rvs__row { border-top: 1px solid rgba(10,10,10,0.07); background: linear-gradient(90deg, transparent 50%, rgba(10,10,10,0.03) 50%); }
+.rvs__label { grid-column: 1 / -1; padding: 14px 22px 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
+.rvs__rules, .rvs__tara { display: flex; align-items: flex-start; gap: 10px; padding: 6px 22px 16px; font-size: 15.5px; line-height: 1.45; }
+.rvs__rules { color: var(--ink-3); }
+.rvs__tara { font-weight: 600; }
+.rvs__rules svg, .rvs__tara svg { flex: none; margin-top: 3px; }
+@media (max-width: 639px) {
+  .rvs__h { padding: 12px 14px; font-size: 13.5px; }
+  .rvs__label { padding: 12px 14px 0; }
+  .rvs__rules, .rvs__tara { padding: 6px 14px 14px; font-size: 14.5px; }
+}
+
+/* ---------- Hero scene (photo + two cards) ---------- */
+.fx-star { width: 36px; height: 36px; flex: none; filter: saturate(1.3) drop-shadow(0 0 4px rgba(238,106,44,0.35)); }
+.fx-who { display: flex; align-items: center; gap: 8px; }
+.fx-who > span:not(.live-dot) { display: grid; line-height: 1.2; margin-right: auto; }
+.fx-who b { font-size: 14px; }
+.fx-who small { font-size: 12px; color: var(--ink-3); }
+.fx-hero .ov-card { width: 290px; font-size: 14px; }
+.fx-bubble { max-width: 92%; padding: 9px 12px; border-radius: 14px; line-height: 1.4; }
+.fx-bubble--cust { justify-self: end; background: var(--ink); color: #fff; border-bottom-right-radius: 4px; }
+.fx-bubble--tara { justify-self: start; background: var(--paper-2); border-bottom-left-radius: 4px; }
+.fx-checks ul { display: grid; gap: 10px; }
+.fx-check { display: flex; align-items: center; gap: 10px; transition: color 300ms; }
+.fx-check.is-wait { color: var(--ink-3); }
+.fx-check__ic { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; }
+.fx-check.is-wait .fx-check__ic { border: 1.5px solid rgba(10,10,10,0.15); }
+.fx-check.is-run .fx-check__ic i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(10,10,10,0.12); border-top-color: var(--ink); animation: fxSpin 800ms linear infinite; }
+.fx-check.is-done .fx-check__ic { background: var(--ink); color: #fff; }
+.fx-check.is-run { font-weight: 600; }
+@keyframes fxSpin { to { transform: rotate(360deg); } }
+/* Hero verdict: processing, then valid claim */
+.fx-verdict { display: flex; align-items: center; gap: 10px; margin-top: 4px; padding: 10px 12px; border-radius: 12px; background: var(--paper-2, #f3f4f6); opacity: 0; transform: translateY(4px); transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out), background-color 400ms, color 400ms; }
+.fx-verdict.on { opacity: 1; transform: none; }
+.fx-verdict span:last-child { display: grid; gap: 1px; line-height: 1.25; }
+.fx-verdict b { font-size: 14.5px; }
+.fx-verdict small { font-size: 12.5px; color: var(--ink-3); transition: color 400ms; }
+.fx-verdict__ic { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
+.fx-verdict__ic i { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid rgba(10,10,10,0.12); border-top-color: var(--ink); animation: fxSpin 800ms linear infinite; }
+.fx-verdict.is-done { background: var(--ink); color: #fff; }
+.fx-verdict.is-done small { color: rgba(255,255,255,0.7); }
+.fx-verdict.is-done .fx-verdict__ic { background: #fff; color: var(--ink); animation: fxPop 420ms var(--ease-out); }
+@keyframes fxPop { 0% { transform: scale(0.4); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .fx-verdict, .fx-verdict__ic { transition: none; animation: none; } }
+@media (max-width: 520px) { .fx-hero .ov-card { width: 230px; font-size: 13px; } }
+
+/* ---------- Sticky feature menu: one block per feature ---------- */
+.hero--features { padding-bottom: 72px; }
+@media (min-width: 1040px) { .hero--features { padding-bottom: 80px; } }
+/* Sits on the hero's bottom edge (half tint, half white); turns into a solid bar once stuck under the header */
+.fmenu { position: sticky; top: 72px; z-index: 40; margin-top: -1px; background: linear-gradient(var(--band-hero) 50%, #fff 50%); transition: background-color 200ms, box-shadow 200ms; }
+.fmenu.is-stuck { background: #fff; box-shadow: 0 1px 0 rgba(10,10,10,0.08), 0 12px 24px -18px rgba(15,15,15,0.25); }
+.fmenu .container { max-width: calc(var(--max) + 96px + var(--gutter) * 2); }
+.fmenu ul { display: grid; grid-template-columns: repeat(8, minmax(128px, 1fr)); overflow-x: auto; scrollbar-width: none; border-radius: 16px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(10,10,10,0.08), 0 24px 48px -28px rgba(15,15,15,0.28); transition: border-radius 200ms, box-shadow 200ms; }
+.fmenu.is-stuck ul { border-radius: 0; box-shadow: none; }
+.fmenu ul::-webkit-scrollbar { display: none; }
+.fmenu li + li { border-left: 1px solid rgba(10,10,10,0.08); }
+.fmenu a { position: relative; display: grid; justify-items: center; gap: 8px; padding: 22px 10px 20px; font-size: 14.5px; font-weight: 600; white-space: nowrap; line-height: 1.2; text-align: center; color: var(--ink-2); transition: background-color 200ms, color 200ms, padding 200ms; }
+.fmenu.is-stuck a { padding: 14px 10px 13px; }
+.fmenu a svg { color: var(--ink-3); transition: color 200ms; }
+.fmenu a:hover { background: var(--band); color: var(--ink); }
+.fmenu a.is-active { background: var(--band); color: var(--ink); }
+.fmenu a.is-active svg { color: var(--ink); }
+.fmenu a.is-active::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: 0; height: 3px; border-radius: 2px; background: var(--ink); }
+.fmenu li:first-child a { border-radius: 16px 0 0 16px; }
+.fmenu li:last-child a { border-radius: 0 16px 16px 0; }
+.fmenu.is-stuck li a { border-radius: 0; }
+.section--features { padding-top: calc(var(--section-y) * 0.8); }
+@media (max-width: 899px) { .fmenu a { padding: 14px 8px 12px; font-size: 13.5px; } .fmenu.is-stuck a { padding: 10px 8px 9px; } .fmenu ul { grid-template-columns: repeat(8, minmax(118px, 1fr)); } }
+.fpanel { scroll-margin-top: 80px; }
+@media (max-width: 520px) { .media.fx-hero { --ratio: 4 / 5 !important; } .fx-verdict small, .fx-checks .fx-who small { display: none; } .fx-verdict { padding: 8px 10px; } }

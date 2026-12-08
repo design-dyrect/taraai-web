@@ -28,16 +28,18 @@ export function Pill({ children }: { children: ReactNode }) {
   )
 }
 
+export const DEMO_URL = 'https://cal.com/dyrect-co/platform-demo'
+
 export function DemoButton({ variant = 'primary', size }: { variant?: 'primary' | 'ember'; size?: 'sm' }) {
   return (
-    <Link href="/demo" className={`btn btn--${variant}${size === 'sm' ? ' btn--sm' : ''}`}>
+    <a href={DEMO_URL} target="_blank" rel="noopener" className={`btn btn--${variant}${size === 'sm' ? ' btn--sm' : ''}`}>
       Book a demo <Icon name="arrowRight" size={16} />
-    </Link>
+    </a>
   )
 }
 
 /** Tara means "star": a glowing star with diffraction spikes, like a telescope image, on a night-sky tile. */
-export function StarMark({ className = 'logo__mark' }: { className?: string }) {
+export function StarMark({ className = 'logo__mark', bare = false }: { className?: string; bare?: boolean }) {
   const spike = (r: number, w: number) => `M32 ${32 - r} L${32 + w} 32 L32 ${32 + r} L${32 - w} 32 Z`
   return (
     <svg className={className} viewBox="0 0 64 64" aria-hidden="true">
@@ -65,10 +67,14 @@ export function StarMark({ className = 'logo__mark' }: { className?: string }) {
           <stop offset="1" stopColor="#EE6A2C" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <rect width="64" height="64" rx="15" fill="url(#tara-sky)" />
-      <circle cx="13" cy="15" r="0.9" fill="#FFB067" opacity="0.7" />
-      <circle cx="51" cy="49" r="0.8" fill="#FFB067" opacity="0.55" />
-      <circle cx="49" cy="12" r="0.6" fill="#FFF1D6" opacity="0.6" />
+      {!bare && (
+        <>
+          <rect width="64" height="64" rx="15" fill="url(#tara-sky)" />
+          <circle cx="13" cy="15" r="0.9" fill="#FFB067" opacity="0.7" />
+          <circle cx="51" cy="49" r="0.8" fill="#FFB067" opacity="0.55" />
+          <circle cx="49" cy="12" r="0.6" fill="#FFF1D6" opacity="0.6" />
+        </>
+      )}
       <circle cx="32" cy="32" r="20" fill="url(#tara-glow)" />
       <g fill="url(#tara-spike)">
         <path d={spike(29, 1.7)} />
@@ -85,7 +91,7 @@ export function StarMark({ className = 'logo__mark' }: { className?: string }) {
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" className={`logo${light ? ' logo--light' : ''}`} aria-label="Tara home">
-      <StarMark />
+      <StarMark bare />
       Tara
     </Link>
   )

@@ -153,15 +153,21 @@ function LateSignal() {
    Manual vs Tara: two lists that stand on their own
    ====================================================================== */
 
-export function CompareLists() {
+type CompareRow = { readonly generic: readonly [string, string]; readonly tara: readonly [string, string] }
+
+export function CompareLists({
+  rows = compareRows,
+  generic = ['General AI chatbot', 'Built to answer questions'],
+  tara = ['Tara', 'Built to resolve warranty claims'],
+}: { rows?: readonly CompareRow[]; generic?: readonly [string, string]; tara?: readonly [string, string] }) {
   return (
-    <div className="vs">
+    <div className="vs" style={{ '--n': rows.length } as CSSProperties}>
       <div className="vs__col vs__col--generic">
         <div className="vs__head">
           <span className="vs__badge vs__badge--generic"><Icon name="message" size={18} /></span>
-          <div><h3>General AI chatbot</h3><p>Built to answer questions</p></div>
+          <div><h3>{generic[0]}</h3><p>{generic[1]}</p></div>
         </div>
-        {compareRows.map((r) => (
+        {rows.map((r) => (
           <div key={r.generic[0]} className="vs__row">
             <span className="vs__mark vs__mark--x"><Icon name="x" size={13} strokeWidth={2.8} /></span>
             <div><b>{r.generic[0]}</b><p>{r.generic[1]}</p></div>
@@ -171,9 +177,9 @@ export function CompareLists() {
       <div className="vs__col vs__col--tara">
         <div className="vs__head">
           <span className="vs__badge vs__badge--tara" aria-hidden="true" />
-          <div><h3>Tara</h3><p>Built to resolve warranty claims</p></div>
+          <div><h3>{tara[0]}</h3><p>{tara[1]}</p></div>
         </div>
-        {compareRows.map((r) => (
+        {rows.map((r) => (
           <div key={r.tara[0]} className="vs__row">
             <span className="vs__mark vs__mark--ok"><Icon name="check" size={13} strokeWidth={2.8} /></span>
             <div><b>{r.tara[0]}</b><p>{r.tara[1]}</p></div>

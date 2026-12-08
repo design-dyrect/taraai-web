@@ -112,7 +112,8 @@ ul, ol { padding: 0; list-style: none; }
 .nav.is-scrolled { box-shadow: 0 1px 0 rgba(10,10,10,0.07); }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 23px; line-height: 1; letter-spacing: -0.03em; }
-.logo__mark { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 2px 8px -2px rgba(238,106,44,0.35); }
+.logo__mark { width: 36px; height: 36px; margin: -3px -2px -3px -5px; filter: saturate(1.4) drop-shadow(0 0 4px rgba(238,106,44,0.4)); }
+.logo--light { color: #fff; }
 .nav__links { display: none; gap: 32px; font-size: 15px; color: var(--ink-2); }
 .nav__links a { transition: color 200ms; }
 .nav__links a:hover { color: var(--ink); }
@@ -425,17 +426,28 @@ ul, ol { padding: 0; list-style: none; }
 .cta__card .hero__actions { margin-top: 4px; }
 
 /* ---------- Footer ---------- */
-.footer { padding: 88px 0 40px; font-size: 15px; }
-.footer__grid { display: grid; gap: 40px; }
-@media (min-width: 900px) { .footer__grid { grid-template-columns: 5fr 3fr 3fr; } }
-.footer__brand { display: grid; gap: 14px; align-content: start; }
-.footer__brand p { color: var(--ink-2); max-width: 42ch; }
-.footer__brand a { text-decoration: underline; text-underline-offset: 3px; }
-.footer h4 { font-size: 13px; color: var(--ink-3); margin-bottom: 14px; font-weight: 600; }
-.footer ul { display: grid; gap: 10px; }
-.footer ul a { color: var(--ink-2); transition: color 200ms; }
-.footer ul a:hover { color: var(--ink); }
-.footer__bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(10,10,10,0.08); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--ink-3); font-size: 13.5px; }
+.footer { position: relative; overflow: hidden; padding: 72px 0 36px; font-size: 15px; background: var(--black); color: rgba(255,255,255,0.72); }
+.footer::before { content: ''; position: absolute; right: -200px; top: -260px; width: 760px; height: 560px; background: radial-gradient(closest-side, rgba(238,106,44,0.16), transparent 70%); pointer-events: none; }
+.footer .container { position: relative; }
+.footer a { transition: color 200ms; }
+.footer__top { display: grid; gap: 28px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+@media (min-width: 900px) { .footer__top { grid-template-columns: 1fr auto; align-items: end; } }
+.footer__brand { display: grid; gap: 16px; align-content: start; }
+.footer__brand p { max-width: 40ch; font-size: 17px; line-height: 1.5; color: rgba(255,255,255,0.72); }
+.footer__cta { display: grid; gap: 14px; justify-items: start; }
+@media (min-width: 900px) { .footer__cta { justify-items: end; text-align: right; } }
+.footer__cta p { font-size: 15px; color: rgba(255,255,255,0.6); }
+.btn--light { background: #fff; color: var(--black); }
+.btn--light:hover { background: #e9e9ec; }
+.footer__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 24px; padding: 48px 0; }
+@media (min-width: 900px) { .footer__grid { grid-template-columns: 1fr 1fr 1fr 1.4fr; } }
+.footer h4 { font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 16px; }
+.footer ul { display: grid; gap: 12px; }
+.footer ul a { color: rgba(255,255,255,0.8); }
+.footer ul a:hover, .footer__about a:hover { color: #fff; }
+.footer__about p { line-height: 1.55; max-width: 34ch; }
+.footer__about a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.35); }
+.footer__bottom { padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: rgba(255,255,255,0.45); font-size: 13.5px; }
 @media (max-width: 759px) { .mc { padding: 22px 16px 14px; } .mc__row { grid-template-columns: 44px 1fr; gap: 4px 10px; padding: 12px; align-items: start; } .mc__what { font-size: 14.5px; } }
 .pt > * { min-width: 0; }
 @media (max-width: 600px) {
@@ -577,7 +589,7 @@ ul, ol { padding: 0; list-style: none; }
 /* General AI vs Tara: two symmetric boxes, rows aligned with subgrid */
 .vs { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px; }
 @media (min-width: 860px) {
-  .vs { grid-template-columns: 1fr 1fr; grid-template-rows: auto repeat(6, auto); }
+  .vs { grid-template-columns: 1fr 1fr; grid-template-rows: auto repeat(var(--n, 6), auto); }
   .vs__col { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; }
 }
 .vs__col { padding: 6px 28px 8px; border-radius: var(--radius-lg); }

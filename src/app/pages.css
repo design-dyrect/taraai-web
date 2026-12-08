@@ -1,0 +1,25 @@
+/* Simple pages: contact, privacy, terms */
+.page-hero { padding: 72px 0 64px; background: var(--band-hero); }
+.page-hero__inner { display: grid; gap: 20px; max-width: 760px; }
+.page-hero .lead { max-width: 640px; }
+.page-hero small { font-size: 14px; color: var(--ink-3); }
+
+.prose { max-width: 712px; margin: 0 auto; padding: 64px 0 var(--section-y); }
+.prose h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; margin: 40px 0 12px; }
+.prose h2:first-child { margin-top: 0; }
+.prose p, .prose li { font-size: 16.5px; line-height: 1.65; color: var(--ink-2); }
+.prose p + p { margin-top: 12px; }
+.prose ul { display: grid; gap: 8px; margin: 12px 0 0; padding-left: 22px; list-style: disc; }
+.prose a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(10,10,10,0.3); }
+
+.contact-grid { display: grid; gap: 20px; padding: 64px 0 0; }
+@media (min-width: 900px) { .contact-grid { grid-template-columns: repeat(3, 1fr); } }
+.contact-grid > li { display: grid; gap: 8px; align-content: start; padding: 28px 26px; border-radius: 20px; background: #fff; box-shadow: var(--shadow); }
+.contact-grid .icon-tile { margin-bottom: 8px; }
+.contact-grid h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.contact-grid p, .contact-grid li li { margin: 0;  font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+.contact-grid ul { display: grid; gap: 6px; padding-left: 18px; list-style: disc; }
+.contact-cta { display: grid; justify-items: center; gap: 14px; padding: 48px 0 var(--section-y); text-align: center; }
+.contact-cta p { font-size: 15px; color: var(--ink-3); }
+.contact-grid li li { display: list-item; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+.contact-cta p a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(10,10,10,0.3); }

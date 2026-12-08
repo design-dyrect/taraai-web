@@ -1,0 +1,4 @@
+/* Security page: hero claim record */
+.sx-hero-media .sx-checks { width: 320px; }
+@media (max-width: 520px) { .sx-hero-media .sx-checks { width: 250px; } }
+.sx-page .fmenu ul { grid-template-columns: repeat(5, minmax(140px, 1fr)); }

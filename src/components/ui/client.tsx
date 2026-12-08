@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { Icon } from './Icon'
-import { Logo, Rich } from './bits'
+import { DEMO_URL, Logo, Rich } from './bits'
 import { nav, faqs } from '@/content/home'
 
 export function Nav() {
@@ -32,7 +32,7 @@ export function Nav() {
             ))}
           </nav>
           <div className="nav__right">
-            <Link href="/demo" className="btn btn--primary btn--sm">Book a demo</Link>
+            <a href={DEMO_URL} target="_blank" rel="noopener" className="btn btn--primary btn--sm">Book a demo</a>
             <button className="nav__menu-btn" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
               <Icon name={open ? 'x' : 'menu'} size={18} />
             </button>
@@ -44,9 +44,9 @@ export function Nav() {
           {nav.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>{n.label}</Link>
           ))}
-          <Link href="/demo" className="btn btn--primary" onClick={() => setOpen(false)}>
+          <a href={DEMO_URL} target="_blank" rel="noopener" className="btn btn--primary" onClick={() => setOpen(false)}>
             Book a demo <Icon name="arrowRight" size={16} />
-          </Link>
+          </a>
         </div>
       )}
     </>
@@ -84,11 +84,11 @@ export function RevealObserver() {
   return null
 }
 
-export function FaqList() {
+export function FaqList({ items = faqs }: { items?: { q: string; a: string; link?: { href: string; label: string } }[] }) {
   const [open, setOpen] = useState<number | null>(0)
   return (
     <div className="faq__list">
-      {faqs.map((f, i) => {
+      {items.map((f, i) => {
         const isOpen = open === i
         return (
           <div key={f.q} className={`faq__item${isOpen ? ' open' : ''}`}>

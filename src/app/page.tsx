@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import { Icon } from '@/components/ui/Icon'
-import { DemoButton, Logo, Pill } from '@/components/ui/bits'
+import { DemoButton, Pill } from '@/components/ui/bits'
+import { SiteFooter } from '@/components/ui/footer'
 import { FaqList, Nav, RevealObserver } from '@/components/ui/client'
 import { CompareLists, FeatureSubs, Timeline } from '@/components/ui/story'
 import { ChannelsMedia, DecisionMedia, HeroMedia, ReviewMedia, TroubleshootMedia } from '@/components/motion/MediaScenes'
 import { IndustryArt } from '@/components/motion/products'
-import { capabilities, controls, faqs, features, industries, nav, teams } from '@/content/home'
+import { capabilities, controls, faqs, features, industries, teams } from '@/content/home'
 
 const stagger = (i: number) => ({ '--i': i }) as CSSProperties
 
@@ -129,6 +130,9 @@ export default function Home() {
               </article>
             ))}
           </div>
+            <div className="center-link reveal">
+              <Link href="/features" className="text-link">See all warranty claims automation features <Icon name="arrowRight" size={16} /></Link>
+            </div>
           </div>
         </section>
 
@@ -326,36 +330,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="container">
-          <div className="footer__grid">
-            <div className="footer__brand">
-              <Logo />
-              <p>AI agent for warranty claims processing and product support, built for OEMs.</p>
-              <p>Built by the team behind <a href="https://www.dyrect.co" target="_blank" rel="noopener">Dyrect</a>, warranty management software for 500+ brands.</p>
-            </div>
-            <div>
-              <h4>Product</h4>
-              <ul>
-                {nav.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}
-                <li><Link href="/demo">Book a Demo</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4>Company</h4>
-              <ul>
-                <li><Link href="/demo#contact">Contact</Link></li>
-                <li><Link href="/privacy">Privacy</Link></li>
-                <li><Link href="/terms">Terms</Link></li>
-              </ul>
-            </div>
-          </div>
-          <div className="footer__bottom">
-            <span>&copy; 2026 Tara</span>
-            <span>Customers are always told when they are talking to an AI agent.</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   )
 }
