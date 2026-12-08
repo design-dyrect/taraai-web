@@ -1,0 +1,230 @@
+/* =========================================================
+   Media scenes: real customer video + icon-only motion graphics.
+   No sentences on images. Colours: white glass, ink, Ember.
+   ========================================================= */
+
+.media { --mx: 0; --my: 0; --sp: 0; position: relative; aspect-ratio: var(--ratio); perspective: 1200px; }
+.media__frame {
+  position: absolute; inset: 0; border-radius: 24px; overflow: hidden; background: var(--paper-2);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 40px 80px -40px rgba(15,15,15,0.35);
+  transform: rotateX(calc(var(--my) * -3deg)) rotateY(calc(var(--mx) * 4deg));
+  transition: transform 600ms var(--ease-out), clip-path 1100ms var(--ease-out);
+}
+.media__video { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; display: block; transform: translateY(calc(var(--sp) * -18px)) scale(1.04); transition: transform 1400ms var(--ease-out); }
+.media__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.18)); pointer-events: none; }
+.media__layers { position: absolute; inset: 0; pointer-events: none; }
+.media__layers > * { position: absolute; }
+[data-depth] { transform: translate(calc(var(--mx) * var(--d, 10) * 1px), calc(var(--my) * var(--d, 10) * 1px)); transition: transform 600ms var(--ease-out); }
+
+/* First reveal */
+.js .media:not(.is-shown) .media__frame { clip-path: inset(10% 10% 10% 10% round 28px); }
+.js .media:not(.is-shown) .media__video { transform: scale(1.18); }
+.media.is-shown .media__frame { clip-path: inset(0 0 0 0 round 24px); }
+
+/* Glass chip (icon-only) */
+.glass { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.82); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%); box-shadow: 0 10px 30px -12px rgba(15,15,15,0.35), 0 0 0 1px rgba(255,255,255,0.6); color: var(--ink); }
+.glass--sq { border-radius: 18px; padding: 10px; }
+.live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--danger); box-shadow: 0 0 0 0 rgba(217,83,79,0.6); animation: livePing 1.6s var(--ease-calm) infinite; }
+@keyframes livePing { 0% { box-shadow: 0 0 0 0 rgba(217,83,79,0.55); } 100% { box-shadow: 0 0 0 10px rgba(217,83,79,0); } }
+
+/* Tara orb + talking bars */
+.orb { --s: 44px; position: relative; display: inline-flex; align-items: center; gap: 8px; }
+.orb__core { width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd2b4, var(--ember) 55%, #c4511a); box-shadow: 0 10px 24px -8px rgba(238,106,44,0.7), inset 0 -4px 10px rgba(0,0,0,0.12); animation: orbBreath 3.2s var(--ease-calm) infinite; }
+@keyframes orbBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.orb__bars { display: inline-flex; align-items: center; gap: 3px; height: 22px; width: 0; overflow: hidden; transition: width 400ms var(--ease-out); }
+.orb.is-talking .orb__bars { width: 34px; }
+.orb__bars i { width: 4px; height: 6px; border-radius: 3px; background: var(--ember); animation: bar 900ms var(--ease-calm) infinite; }
+.orb__bars i:nth-child(2) { animation-delay: 120ms; } .orb__bars i:nth-child(3) { animation-delay: 240ms; } .orb__bars i:nth-child(4) { animation-delay: 360ms; } .orb__bars i:nth-child(5) { animation-delay: 480ms; }
+@keyframes bar { 0%, 100% { height: 6px; } 50% { height: 20px; } }
+
+/* Outcome seal */
+.seal { position: relative; width: 76px; height: 76px; display: grid; place-items: center; }
+.seal__core { position: relative; z-index: 1; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; box-shadow: 0 16px 34px -12px rgba(10,10,10,0.6), 0 0 0 6px rgba(255,255,255,0.85); transform: scale(0.4); opacity: 0; transition: transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 300ms; }
+.seal.on .seal__core { transform: scale(1); opacity: 1; }
+.seal__tick { stroke-dasharray: 30; stroke-dashoffset: 30; transition: stroke-dashoffset 500ms 250ms var(--ease-out); }
+.seal.on .seal__tick { stroke-dashoffset: 0; }
+.seal__burst { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #fff; opacity: 0; }
+.seal.on .seal__burst { animation: burst 900ms 150ms var(--ease-out); }
+@keyframes burst { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.9); opacity: 0; } }
+
+/* Pointer with click ripple */
+.pointer { position: absolute; z-index: 6; width: 28px; height: 28px; transition: left 1000ms var(--ease-out), top 1000ms var(--ease-out); filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3)); }
+.pointer svg { position: relative; }
+.pointer__ripple { position: absolute; left: -16px; top: -16px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.9); opacity: 0; transform: scale(0.3); }
+.pointer.click .pointer__ripple { animation: ripple 700ms var(--ease-out); }
+@keyframes ripple { 0% { opacity: 0.9; transform: scale(0.3); } 100% { opacity: 0; transform: scale(2); } }
+
+/* Round icon button (dock, actions) */
+.rbtn { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.9); color: var(--ink); box-shadow: 0 10px 24px -12px rgba(15,15,15,0.4); transition: background 300ms, color 300ms, transform 200ms var(--ease-out), box-shadow 300ms; }
+.rbtn.is-on { background: var(--ink); color: #fff; box-shadow: 0 0 0 6px rgba(10,10,10,0.12), 0 14px 30px -12px rgba(10,10,10,0.6); }
+.rbtn.is-press { transform: scale(0.9); }
+.rbtn--end { background: var(--danger); color: #fff; }
+
+/* Small state helper */
+.mg { transition: opacity 500ms var(--ease-out), transform 600ms cubic-bezier(0.34, 1.4, 0.64, 1); }
+.js .mg:not(.on) { opacity: 0; transform: translateY(12px) scale(0.92); }
+
+/* Hero */
+
+.mx-hero .m-live { left: 18px; top: 18px; }
+.mx-hero .m-orb { left: 18px; bottom: 18px; }
+.mx-hero .m-scan { inset: 26% 22% 30% 22%; border-radius: 22px; }
+.m-scan { border: 0; }
+.m-scan::before, .m-scan::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.m-scan::before { background:
+  linear-gradient(var(--ember), var(--ember)) top left / 28px 3px, linear-gradient(var(--ember), var(--ember)) top left / 3px 28px,
+  linear-gradient(var(--ember), var(--ember)) top right / 28px 3px, linear-gradient(var(--ember), var(--ember)) top right / 3px 28px,
+  linear-gradient(var(--ember), var(--ember)) bottom left / 28px 3px, linear-gradient(var(--ember), var(--ember)) bottom left / 3px 28px,
+  linear-gradient(var(--ember), var(--ember)) bottom right / 28px 3px, linear-gradient(var(--ember), var(--ember)) bottom right / 3px 28px; background-repeat: no-repeat; }
+.m-scan::after { background: linear-gradient(180deg, transparent 0%, rgba(238,106,44,0.22) 48%, rgba(255,190,150,0.5) 50%, transparent 52%); background-size: 100% 220%; animation: sweep 2.2s var(--ease-calm) infinite; opacity: 0.9; }
+@keyframes sweep { 0% { background-position: 0 100%; } 100% { background-position: 0 -120%; } }
+.mx-hero .m-seal { right: 20px; bottom: 20px; }
+
+/* Channels */
+.mx-ch .m-dock { left: 18px; bottom: 18px; width: 208px; }
+.mx-ch .m-pip { left: 18px; top: 18px; }
+.mx-ch .m-seal { right: 18px; bottom: 18px; }
+
+/* Troubleshoot */
+.mx-ts .m-orb { right: 18px; top: 18px; }
+.mx-ts .m-steps { left: 18px; bottom: 18px; }
+.m-step { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--paper-2); color: var(--ink-3); transition: background 400ms, color 400ms, transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.m-step.on { background: var(--ink); color: #fff; transform: scale(1.06); }
+.mx-ts .m-seal { right: 18px; bottom: 18px; }
+
+/* Decision */
+.mx-dc .m-checks { left: 18px; top: 18px; display: grid; gap: 10px; }
+.m-check { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; }
+.m-check__ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--paper-2); color: var(--ink-2); }
+.m-check__ok { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 2px solid rgba(10,10,10,0.15); color: transparent; transition: background 400ms, border-color 400ms, color 400ms, transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.m-check.is-ok .m-check__ok { background: var(--ink); border-color: var(--ink); color: #fff; transform: scale(1.1); }
+.mx-dc .m-seal { right: 20px; bottom: 20px; }
+
+/* Review */
+.mx-rv .m-cardwrap { left: 18px; top: 18px; }
+.m-card { position: relative; width: 172px; padding: 14px; display: grid; gap: 10px; }
+.m-lines { display: grid; gap: 6px; }
+.m-lines i { height: 8px; border-radius: 4px; background: var(--paper-2); }
+.m-lines i:nth-child(1) { width: 80%; background: rgba(10,10,10,0.14); }
+.m-lines i:nth-child(2) { width: 100%; }
+.m-lines i:nth-child(3) { width: 64%; }
+.m-spark { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 12px; background: var(--paper-2); color: var(--ink); }
+.m-spark i { flex: 1; height: 8px; border-radius: 4px; background: rgba(10,10,10,0.18); }
+.m-actions { display: flex; gap: 8px; }
+.m-actions .rbtn { width: 44px; height: 44px; background: var(--paper-2); box-shadow: none; }
+.m-actions .rbtn.is-on { background: var(--ink); }
+.mx-rv .m-seal { right: 20px; bottom: 20px; }
+.m-card.is-sent { transform: translate(40px, -30px) scale(0.6) rotate(-6deg); opacity: 0; transition: transform 700ms var(--ease-out), opacity 600ms 150ms; }
+
+@media (max-width: 600px) {
+  .seal { transform: scale(0.85); transform-origin: bottom right; }
+  .m-card { width: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb__core, .orb__bars i, .m-scan::after, .live-dot { animation: none; }
+}
+
+/* Service banner */
+.mx-sv .media__frame { border-radius: 20px; }
+.sv-media { margin: 0 0 40px; }
+
+/* Hero call card: Tara on the call, with chat / call / live video */
+.mx-hero .m-call { right: 18px; top: 18px; }
+.mx-hero .m-seal { right: 20px; bottom: 20px; }
+.m-callcard { position: relative; display: grid; gap: 12px; padding: 14px; }
+.m-callcard__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 46px; }
+.m-callcard__row { display: flex; gap: 8px; }
+.rbtn--sm { width: 40px; height: 40px; background: var(--paper-2); box-shadow: none; }
+
+/* =========================================================
+   Overlay cards: one small, self-explaining card per photo
+   ========================================================= */
+.ov { z-index: 3; }
+.ov--tr { right: 18px; top: 18px; }
+.ov--tl { left: 18px; top: 18px; }
+.ov--bl { left: 18px; bottom: 18px; }
+.ov-card { width: 286px; display: grid; gap: 10px; padding: 14px; border-radius: 16px; background: #fff; color: var(--ink); font-size: 13.5px; line-height: 1.4; box-shadow: 0 24px 50px -20px rgba(10,10,10,0.35), 0 0 0 1px rgba(10,10,10,0.06); }
+.ov-head { display: flex; align-items: center; gap: 9px; }
+.ov-av { width: 28px; height: 28px; border-radius: 50%; flex: none; background: radial-gradient(circle at 35% 30%, #ffd2b4, var(--ember) 55%, #c4511a); }
+.ov-who { display: grid; line-height: 1.15; margin-right: auto; }
+.ov-who b { font-size: 13.5px; }
+.ov-who small { font-size: 11.5px; color: var(--ink-3); }
+.ov-live, .ov-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 6px; background: var(--paper-2); font-size: 11.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.ov-live .live-dot { width: 7px; height: 7px; }
+.ov-title { font-weight: 700; font-size: 14px; }
+.ov-sub { font-size: 12.5px; color: var(--ink-3); margin-top: -4px; }
+.ov-msg { max-width: 88%; padding: 8px 11px; border-radius: 12px; }
+.ov-msg--tara { justify-self: start; background: var(--paper-2); border-bottom-left-radius: 4px; }
+.ov-msg--you { justify-self: end; background: var(--ink); color: #fff; border-bottom-right-radius: 4px; }
+.ov-status { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; font-size: 12.5px; }
+.ov-opts { display: flex; gap: 6px; }
+.ov-opt { position: relative; flex: 1; display: grid; justify-items: center; gap: 4px; padding: 10px 4px 8px; border-radius: 10px; background: var(--paper-2); font-size: 12px; font-weight: 600; text-align: center; transition: background 250ms, color 250ms, transform 150ms var(--ease-out); }
+.ov-opt.is-on { background: var(--ink); color: #fff; }
+.ov-opt.is-press { transform: scale(0.94); }
+.ov-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.ov-tickrow { display: flex; align-items: center; gap: 9px; color: var(--ink-3); transition: color 300ms; }
+.ov-tickrow.on { color: var(--ink); }
+.ov-tick { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid rgba(10,10,10,0.18); color: transparent; transition: background 300ms, border-color 300ms, color 300ms, transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.ov-tickrow.on .ov-tick { background: var(--ink); border-color: var(--ink); color: #fff; transform: scale(1.08); }
+.ov-claimhead { display: grid; gap: 4px; }
+.ov-claimhead b { font-size: 15px; letter-spacing: -0.01em; }
+.ov-tag { justify-self: start; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px; background: var(--paper-2); color: var(--ink-2); }
+.ov-tag--warn { background: #fff; box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
+.ov-rec { display: flex; gap: 8px; align-items: flex-start; padding: 9px 10px; border-radius: 10px; background: var(--paper-2); font-weight: 600; }
+.ov-rec small { display: block; font-size: 11px; font-weight: 500; color: var(--ink-3); }
+.ov-actions { display: flex; gap: 6px; }
+.ov-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 34px; padding: 0 14px; border-radius: 8px; font-weight: 600; font-size: 12.5px; background: var(--paper-2); transition: transform 150ms var(--ease-out); }
+.ov-btn--primary { background: var(--ink); color: #fff; }
+.ov-btn.is-press { transform: scale(0.94); }
+.ov .pointer { transition: left 900ms var(--ease-out), top 900ms var(--ease-out); }
+
+.mx-hero .ov-card { width: 262px; }
+@media (max-width: 600px) { .mx-hero .ov-card { width: auto; } }
+
+/* ---------- Call look: live pill, call controls, phone-call card, outcome ---------- */
+.ov--bc { left: 0; right: 0; bottom: 18px; display: grid; justify-items: center; gap: 12px; }
+.ov--br { right: 18px; bottom: 18px; }
+.ov-av--sm { width: 18px; height: 18px; }
+.ov-av--lg { width: 56px; height: 56px; }
+.callpill { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 999px; background: rgba(255,255,255,0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 30px -14px rgba(10,10,10,0.4); font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.callpill__time { font-variant-numeric: tabular-nums; color: var(--ink-3); font-weight: 500; }
+.cc { display: inline-flex; gap: 12px; padding: 8px; border-radius: 999px; background: rgba(255,255,255,0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 12px 30px -14px rgba(10,10,10,0.45); }
+.cc__btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--paper-2); color: var(--ink); }
+.cc__btn--end { background: var(--danger); color: #fff; }
+.ov-stack { display: grid; justify-items: start; gap: 10px; }
+.phonecall { width: 190px; display: grid; justify-items: center; gap: 2px; padding: 18px 14px 14px; border-radius: 20px; background: rgba(255,255,255,0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 24px 50px -20px rgba(10,10,10,0.4); color: var(--ink); text-align: center; }
+.phonecall .ov-av { margin-bottom: 8px; animation: orbBreath 3.2s var(--ease-calm) infinite; }
+.phonecall b { font-size: 15px; }
+.phonecall small { font-size: 12px; color: var(--ink-3); }
+.phonecall__time { display: inline-flex; align-items: center; gap: 5px; margin: 6px 0 12px; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.phonecall .cc { box-shadow: none; background: transparent; padding: 0; }
+.oc { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 16px; background: #fff; box-shadow: 0 24px 50px -18px rgba(10,10,10,0.45), 0 0 0 1px rgba(10,10,10,0.05); color: var(--ink); }
+.oc__ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; flex: none; }
+.oc__txt { display: grid; line-height: 1.25; }
+.oc__txt b { font-size: 16px; letter-spacing: -0.01em; }
+.oc__txt small { font-size: 12.5px; color: var(--ink-3); }
+@media (max-width: 600px) {
+  .ov--tr, .ov--tl, .ov--bl, .ov--br { zoom: 0.82; }
+  .ov--bc { zoom: 0.82; }
+  .ov-card { width: 260px; }
+  .phonecall { width: 160px; }
+}
+
+/* Claims queue: routine claims decided, the exception routed to the team */
+.ov-queue { width: 300px; }
+.ov-queue ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.qrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(10,10,10,0.07); font-size: 13px; }
+.qstat { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; white-space: nowrap; background: var(--paper-2); color: var(--ink-3); opacity: 0.35; transition: opacity 300ms, background 300ms, color 300ms, transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.qrow.on .qstat { opacity: 1; background: var(--ink); color: #fff; transform: scale(1.04); }
+.qrow.on .qstat--review { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+@media (max-width: 600px) { .ov-queue { width: 236px; } .qrow { font-size: 12px; } }
+
+/* Call ends before the outcome shows */
+.cc__btn--end { transition: transform 200ms var(--ease-out), box-shadow 200ms; }
+.cc__btn--end.is-press { transform: scale(0.86); box-shadow: 0 0 0 6px rgba(217,83,79,0.25); }
+.callpill.is-ended .live-dot { background: var(--ink-3); animation: none; box-shadow: none; }
+.phonecall.is-ended .ov-av { animation: none; filter: grayscale(0.6); opacity: 0.7; }
+.phonecall.is-ended .phonecall__time { margin-bottom: 2px; }
+
+/* Tara's avatar is the star mark (same drawing as the logo and tab icon) */
+.ov-av { background: #0a0705 url('/icon.svg') center / 118% no-repeat; box-shadow: 0 0 0 1px rgba(238,106,44,0.25), 0 4px 14px -4px rgba(238,106,44,0.55); }

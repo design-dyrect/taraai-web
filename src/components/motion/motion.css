@@ -1,0 +1,115 @@
+/* =========================================================
+   Motion scenes. Coordinates are in each scene's design canvas (see <Stage w h>).
+   Real photos with white cards floating over them. Colours: ink, paper, Ember only.
+   Only opacity and transform are animated.
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) { .dot--live { animation: none; } }
+
+/* Photo */
+.photo { position: absolute; border-radius: 26px; overflow: hidden; background: var(--paper-2); box-shadow: 0 30px 60px -36px rgba(30,25,20,0.45); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* White floating card: the result or the action a scene ends on */
+.chip-card { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 16px; background: #fff; box-shadow: 0 24px 48px -22px rgba(30,25,20,0.4), 0 0 0 1px rgba(10,10,10,0.05); z-index: 4; }
+.chip-card b { display: block; font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); line-height: 1.25; }
+.chip-card small { display: block; font-size: 12.5px; color: var(--ink-3); line-height: 1.35; }
+.chip-card__icon { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--ember); color: #fff; }
+.chip-card__icon--soft { background: var(--ember-soft); color: var(--ember-ink); }
+.chip-card--lg { padding: 14px 22px 14px 14px; }
+.chip-card--lg b { font-size: 18px; }
+.chip-card--lg small { font-size: 13.5px; }
+.chip-card--lg .chip-card__icon { width: 46px; height: 46px; }
+
+/* ---------------- Hero ---------------- */
+.hero-scene { position: absolute; inset: 0; }
+.hs-phone { position: absolute; left: 318px; top: 70px; width: 228px; height: 470px; z-index: 3; }
+.hs-feed { position: absolute; inset: 0; overflow: hidden; }
+.hs-feed__img { position: absolute; width: 700px; max-width: none; left: -238px; top: -20px; }
+.hs-top { position: absolute; top: 40px; left: 10px; z-index: 3; }
+.hs-top .ui-chip { font-size: 11px; height: 24px; }
+.hs-ring { position: absolute; left: 12px; top: 206px; width: 116px; height: 116px; border-radius: 50%; border: 3px solid var(--ember); box-shadow: 0 0 0 6px rgba(238,106,44,0.25); }
+.hs-bubble { position: absolute; left: 10px; right: 10px; top: 346px; z-index: 3; }
+.hs-bubble .bubble { max-width: 100%; font-size: 13px; padding: 9px 12px; }
+.hs-controls, .cs-call__ctrl { display: flex; justify-content: center; gap: 14px; }
+.hs-controls { position: absolute; bottom: 16px; left: 0; right: 0; z-index: 3; }
+.hs-controls span, .cs-call__ctrl span { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: var(--ink); box-shadow: 0 6px 14px -6px rgba(10,10,10,0.3); }
+.hs-end { background: var(--danger) !important; color: #fff !important; }
+.hs-found { left: 22px; top: 120px; }
+.hs-done { left: 40px; top: 470px; }
+
+/* ---------------- Channels ---------------- */
+.cs { position: absolute; inset: 0; }
+.cs-card { left: 190px; top: 176px; width: 350px; height: 230px; padding: 18px; display: block; overflow: hidden; }
+.cs-ask, .cs-call { position: absolute; inset: 18px; display: flex; flex-direction: column; transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out); }
+.cs-ask.gone { opacity: 0; transform: translateY(-10px); }
+.js .cs-call:not(.on) { opacity: 0; transform: translateY(10px); }
+.cs-hi { display: flex; align-items: flex-start; gap: 10px; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink); }
+.cs-hi .tara-av { width: 28px; height: 28px; margin-top: 1px; }
+.cs-box { margin-top: auto; display: grid; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid rgba(10,10,10,0.1); background: var(--card); }
+.cs-box__ph { font-size: 14px; color: var(--ink-3); padding: 0 2px; }
+.cs-options { display: flex; gap: 6px; }
+.cs-opt { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(10,10,10,0.12); font-size: 13.5px; font-weight: 600; color: var(--ink); background: #fff; white-space: nowrap; }
+.cs-opt svg { color: var(--ember-ink); }
+.cs-opt.picked { background: var(--ember); border-color: var(--ember); color: #fff; box-shadow: 0 0 0 4px var(--ember-soft); }
+.cs-opt.picked svg { color: #fff; }
+.cs-call { gap: 12px; }
+.cs-call__head { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
+.cs-call__time { margin-left: auto; font-size: 13px; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.cs-call .bubble { max-width: 100%; }
+.cs-call__ctrl { margin-top: auto; }
+.cs-done { left: 30px; top: 432px; }
+
+/* ---------------- Troubleshooting ---------------- */
+.ts { position: absolute; inset: 0; }
+.ts-thread { position: absolute; left: 20px; right: 20px; top: 178px; display: flex; flex-direction: column; gap: 10px; z-index: 3; }
+.ts-thread .bubble { max-width: 76%; }
+.ts-typing { display: flex; gap: 4px; padding: 14px; background: var(--ember); border-radius: 18px; border-bottom-left-radius: 6px; }
+.ts-typing i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: typing 1s infinite; }
+.ts-typing i:nth-child(2) { animation-delay: 0.15s; }
+.ts-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+.ts-done { top: 440px; left: 0; right: 0; margin-inline: auto; width: fit-content; }
+
+/* ---------------- Decision ---------------- */
+.dc { position: absolute; inset: 0; }
+.dc-ask { position: absolute; left: 200px; right: 16px; top: 36px; z-index: 3; }
+.dc-ask .bubble { max-width: 100%; }
+.dc-files { display: flex; gap: 6px; margin: 4px 0 8px; }
+.dc-file { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 9px; background: var(--paper); font-size: 12.5px; font-weight: 600; }
+.dc-file svg { color: var(--ember-ink); }
+.dc-checks { position: absolute; left: 236px; right: 16px; top: 196px; display: grid; gap: 8px; z-index: 3; }
+.dc-checks li { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,0.8); font-size: 14.5px; font-weight: 600; color: var(--ink-3); box-shadow: 0 10px 24px -18px rgba(30,25,20,0.5); transition: color 400ms, background 400ms; }
+.dc-tick { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(10,10,10,0.15); display: grid; place-items: center; color: transparent; flex: none; transition: background 400ms var(--ease-out), border-color 400ms, color 400ms; }
+.dc-checks li.done { color: var(--ink); background: #fff; }
+.dc-checks li.done .dc-tick { background: var(--ember); border-color: var(--ember); color: #fff; }
+.dc-done { left: 200px; top: 382px; }
+
+/* ---------------- Exceptions ---------------- */
+.ex { position: absolute; inset: 0; }
+.ex-card { left: 170px; top: 150px; width: 370px; padding: 18px; display: grid; gap: 10px; justify-items: start; }
+.ex-claim { display: flex; align-items: center; justify-content: space-between; gap: 10px; justify-self: stretch; }
+.ex-claim b { font-size: 17px; }
+.ex-value { font-size: 14px; font-weight: 700; padding: 3px 9px; border-radius: 8px; background: var(--paper-2); }
+.ex-flag { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.ex-flag svg { color: var(--ember-ink); }
+.ex-rec { justify-self: stretch; display: grid; gap: 1px; padding: 12px 14px; border-radius: 12px; background: var(--ember-soft); }
+.ex-rec small { font-size: 12px; font-weight: 700; color: var(--ember-ink); }
+.ex-rec b { font-size: 15.5px; }
+.ex-rec span { font-size: 12.5px; color: var(--ink-2); }
+.ex-actions { display: flex; gap: 8px; }
+.ex-btn { height: 36px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(10,10,10,0.12); display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); background: #fff; }
+.ex-btn--primary { background: var(--ember); border-color: var(--ember); color: #fff; }
+.ex-done { left: 24px; top: 446px; }
+
+/* Small screens: the canvas is scaled down, so key text is drawn larger to stay readable */
+.stage { container-type: inline-size; }
+@container (max-width: 460px) {
+  .bubble, .cs-box__ph, .cs-opt { font-size: 16.5px; }
+  .ts-thread .bubble { max-width: 86%; }
+  .chip-card b, .ex-rec b { font-size: 18.5px; }
+  .chip-card small, .ex-rec span, .ex-flag { font-size: 14.5px; }
+  .cs-hi { font-size: 20px; }
+  .dc-checks li { font-size: 16.5px; }
+  .ex-claim b { font-size: 20px; }
+}

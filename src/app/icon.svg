@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<radialGradient id="k" cx="32" cy="32" r="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2A1208"/><stop offset="0.55" stop-color="#0E0907"/><stop offset="1" stop-color="#050505"/></radialGradient>
+<radialGradient id="g" cx="32" cy="32" r="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF9A4D" stop-opacity="0.85"/><stop offset="0.4" stop-color="#EE6A2C" stop-opacity="0.3"/><stop offset="1" stop-color="#EE6A2C" stop-opacity="0"/></radialGradient>
+<radialGradient id="s" cx="32" cy="32" r="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF6E5"/><stop offset="0.2" stop-color="#FFC07A"/><stop offset="0.6" stop-color="#EE6A2C"/><stop offset="1" stop-color="#B8361A" stop-opacity="0"/></radialGradient>
+<radialGradient id="c" cx="31" cy="31" r="8.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="0.4" stop-color="#FFF1D6"/><stop offset="0.75" stop-color="#FFB067" stop-opacity="0.8"/><stop offset="1" stop-color="#EE6A2C" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="64" height="64" rx="15" fill="url(#k)"/>
+<circle cx="32" cy="32" r="20" fill="url(#g)"/>
+<g fill="url(#s)"><path d="M32 3 L33.9 32 L32 61 L30.1 32 Z"/><path d="M32 5 L33.7 32 L32 59 L30.3 32 Z" transform="rotate(60 32 32)"/><path d="M32 5 L33.7 32 L32 59 L30.3 32 Z" transform="rotate(-60 32 32)"/><path d="M32 18 L33.2 32 L32 46 L30.8 32 Z" transform="rotate(90 32 32)"/></g>
+<circle cx="32" cy="32" r="8.5" fill="url(#c)"/><circle cx="32" cy="32" r="3.6" fill="#fff"/>
+</svg>
