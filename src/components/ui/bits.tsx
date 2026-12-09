@@ -28,7 +28,7 @@ export function Pill({ children }: { children: ReactNode }) {
   )
 }
 
-export const DEMO_URL = 'https://cal.com/dyrect-co/platform-demo'
+export const DEMO_URL = 'https://cal.com/dyrect-co/tara-demo'
 
 export function DemoButton({ variant = 'primary', size }: { variant?: 'primary' | 'ember'; size?: 'sm' }) {
   return (

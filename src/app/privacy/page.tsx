@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         <div className="container">
           <article className="prose">
             <h2>Who we are</h2>
-            <p>Tara is an AI agent for warranty claims, built by the team behind Dyrect. In this policy, &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;our&rdquo; mean the team that runs Tara and this website.</p>
+            <p>Tara is an AI agent for warranty claims, made by Ingenious Minds. In this policy, &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;our&rdquo; mean Ingenious Minds, which runs Tara and this website.</p>
             <p>This policy covers this website only. When a brand uses Tara to handle its warranty claims, the brand&rsquo;s customer data is processed under the agreement between that brand and us, and the brand&rsquo;s own privacy policy applies to its customers.</p>
 
             <h2>What we collect</h2>

@@ -64,17 +64,17 @@ export default function Home() {
           <div className="container">
             <ul className="trust__row reveal">
               <li className="trust__item">
-                <span className="trust__icon"><Icon name="users" size={22} /></span>
+                <span className="trust__icon"><Icon name="sliders" size={22} /></span>
                 <div>
-                  <b>Built by the team behind <a href="https://www.dyrect.co" target="_blank" rel="noopener">Dyrect</a></b>
-                  <span>The same trusted team behind Dyrect&rsquo;s warranty management software</span>
+                  <b>You set the limits Tara works within</b>
+                  <span>Tara evaluates each claim against your rules, like claim value, and routes anything outside them to a person</span>
                 </div>
               </li>
               <li className="trust__item">
-                <span className="trust__icon"><Icon name="shield" size={22} /></span>
+                <span className="trust__icon"><Icon name="file" size={22} /></span>
                 <div>
-                  <b><span className="trust__num">500+</span> brands run warranty on Dyrect</b>
-                  <span>Brands already manage their warranty programmes with Dyrect</span>
+                  <b>Every decision has a saved record</b>
+                  <span>Each claim stores the receipt and serial number checked, the rule applied and who approved it</span>
                 </div>
               </li>
               <li className="trust__item">

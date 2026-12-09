@@ -266,7 +266,7 @@ ul, ol { padding: 0; list-style: none; }
   .vs__cell--tara.vs__cell { border-radius: 0 0 14px 14px; background: var(--card); margin-bottom: 12px; box-shadow: var(--shadow); }
 }
 
-/* ---------- Feature rows (short, Dyrect-product-page style) ---------- */
+/* ---------- Feature rows (short, product-page style) ---------- */
 .features { display: grid; gap: clamp(96px, 12vw, 160px); }
 .feature { display: grid; gap: 40px; align-items: center; }
 @media (min-width: 1040px) {
@@ -440,7 +440,7 @@ ul, ol { padding: 0; list-style: none; }
 .btn--light { background: #fff; color: var(--black); }
 .btn--light:hover { background: #e9e9ec; }
 .footer__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 24px; padding: 48px 0; }
-@media (min-width: 900px) { .footer__grid { grid-template-columns: 1fr 1fr 1fr 1.4fr; } }
+@media (min-width: 900px) { .footer__grid { grid-template-columns: repeat(3, 1fr); max-width: 760px; } }
 .footer h4 { font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 16px; }
 .footer ul { display: grid; gap: 12px; }
 .footer ul a { color: rgba(255,255,255,0.8); }

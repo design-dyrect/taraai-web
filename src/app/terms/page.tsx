@@ -26,7 +26,7 @@ export default function TermsPage() {
         <div className="container">
           <article className="prose">
             <h2>About these terms</h2>
-            <p>This website is run by the team behind Tara, an AI agent for warranty claims. By using the website, you agree to these terms. If you don&rsquo;t agree, please don&rsquo;t use the website.</p>
+            <p>This website is run by Ingenious Minds, the company behind Tara, an AI agent for warranty claims. By using the website, you agree to these terms. If you don&rsquo;t agree, please don&rsquo;t use the website.</p>
             <p>These terms cover the website only. Use of the Tara product is covered by a separate agreement between your company and us.</p>
 
             <h2>Information on this website</h2>

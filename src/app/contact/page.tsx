@@ -60,7 +60,7 @@ export default function ContactPage() {
           </ul>
           <div className="contact-cta">
             <DemoButton />
-            <p>Tara is built by the team behind <a href="https://www.dyrect.co" target="_blank" rel="noopener">Dyrect</a>, warranty management software for 500+ brands.</p>
+            <p>We&rsquo;ll run one of your own warranty claims from the first message to a decision.</p>
           </div>
         </div>
       </main>

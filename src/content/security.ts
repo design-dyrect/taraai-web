@@ -19,7 +19,7 @@ export const hero = {
   pill: 'Security and compliance',
   title: 'Secure warranty claims automation, with your team in control',
   lead: 'Tara works inside the helpdesk, CRM and warranty system you already use. Customers always know they’re talking to an AI agent, every decision is recorded, and anything outside your guardrails goes to your team.',
-  proof: 'Built by the team behind Dyrect, the warranty management software used by 500+ brands.',
+  proof: 'Every decision is saved with the evidence, the guardrail applied and who reviewed it.',
 }
 
 export const sections: readonly SecuritySection[] = [

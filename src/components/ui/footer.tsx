@@ -39,14 +39,10 @@ export function SiteFooter() {
               <li><Link href="/terms">Terms of use</Link></li>
             </ul>
           </div>
-          <div className="footer__about">
-            <h4>Built by</h4>
-            <p>The team behind <a href="https://www.dyrect.co" target="_blank" rel="noopener">Dyrect</a>, warranty management software for 500+ brands.</p>
-          </div>
         </div>
 
         <div className="footer__bottom">
-          <span>&copy; 2026 Tara</span>
+          <span>&copy; 2026 Ingenious Minds. All rights reserved.</span>
           <span>Customers are always told when they are talking to an AI agent.</span>
         </div>
       </div>

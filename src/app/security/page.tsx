@@ -47,8 +47,8 @@ export default function SecurityPage() {
                 <Link href="/features" className="btn btn--secondary">See all features</Link>
               </div>
               <p className="hero__proof">
-                <span className="hero__proof-mark"><Icon name="shield" size={20} /></span>
-                <span>Built by the team behind <a href="https://www.dyrect.co" target="_blank" rel="noopener">Dyrect</a>, the warranty management software used by 500+ brands.</span>
+                <span className="hero__proof-mark"><Icon name="file" size={20} /></span>
+                <span>Every decision is saved with the evidence, the guardrail applied and who reviewed it.</span>
               </p>
             </div>
             <div className="hero__visual sx-hero"><SecurityHeroScene /></div>
