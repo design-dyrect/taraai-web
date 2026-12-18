@@ -181,11 +181,27 @@ export const industries = [
 ] as const
 
 export const teams = [
-  { role: 'Customer support leaders', body: 'Fewer tickets per person, faster answers for customers, and your team focused on the cases that need judgment.' },
-  { role: 'Warranty and after-sales', body: 'Consistent claim decisions, eligibility checked every time, and exceptions arriving with the work already done.' },
-  { role: 'Finance', body: 'A clearer view of warranty spend, with human sign-off on high-value decisions.' },
-  { role: 'Product and quality', body: 'Fault data by product, model and issue, available as it happens.' },
-]
+  {
+    role: 'Customer support leaders',
+    title: 'Tara resolves routine claims, your team handles the rest',
+    body: 'Customers get an answer straight away. Your agents only see the claims Tara can\u2019t decide.',
+  },
+  {
+    role: 'Warranty and after-sales',
+    title: 'Tara checks every claim against your warranty policy',
+    body: 'It confirms the purchase date and warranty period before deciding, so the same claim always gets the same answer.',
+  },
+  {
+    role: 'Finance',
+    title: 'You decide how much Tara can approve',
+    body: 'Set a limit, such as $500. Claims above it wait for a person to approve them.',
+  },
+  {
+    role: 'Product and quality',
+    title: 'Tara shows you which products fail most',
+    body: 'See the most reported faults for each product, updated as customers report them.',
+  },
+] as const
 
 export const faqs: { q: string; a: string; link?: { href: string; label: string } }[] = [
   {

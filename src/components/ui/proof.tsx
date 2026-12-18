@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Icon } from './Icon'
-import { controls } from '@/content/home'
+import { controls, teams } from '@/content/home'
 import './proof.css'
 
 /** CSS custom properties used to sequence the one-shot reveals in proof.css. */
@@ -142,5 +142,71 @@ export function ClaimRecordCard() {
         ))}
       </ul>
     </div>
+  )
+}
+
+const TEAM_ART = ['art', 'art art--dawn', 'art art--dark', 'art art--dawn']
+
+/* One simple picture per team. Decorative (aria-hidden): the card's heading and text carry the meaning. */
+function TeamVisual({ i }: { i: number }) {
+  if (i === 0) return (
+    <div className="tv tv--split">
+      <div className="tv__lane tv__lane--tara">
+        <span className="tv__who"><Icon name="bot" size={18} />Resolved by Tara</span>
+        <span className="tv__dots">{[0, 1, 2, 3, 4, 5].map((d) => <i key={d} style={v({ '--r': d })}><Icon name="check" size={11} strokeWidth={2.6} /></i>)}</span>
+      </div>
+      <div className="tv__lane tv__lane--team">
+        <span className="tv__who"><Icon name="users" size={18} />Sent to your team</span>
+        <span className="tv__dots"><i style={v({ '--r': 6 })}><Icon name="arrowRight" size={12} strokeWidth={2.4} /></i></span>
+      </div>
+    </div>
+  )
+  if (i === 1) return (
+    <div className="tv tv--cover">
+      <span className="tv__item"><Icon name="package" size={20} />Kettle</span>
+      <div className="tv__bar"><b /></div>
+      <div className="tv__scale"><span>Bought</span><span>14 months</span><span>2-year warranty</span></div>
+      <span className="tv__ok"><Icon name="check" size={14} strokeWidth={2.6} />Covered</span>
+    </div>
+  )
+  if (i === 2) return (
+    <div className="tv tv--limit">
+      <div className="tv__track">
+        <span className="tv__claim tv__claim--ok" style={v({ '--x': '30%' })}>$320</span>
+        <span className="tv__mark"><em>Your limit $500</em></span>
+        <span className="tv__claim tv__claim--hold" style={v({ '--x': '82%' })}>$780</span>
+      </div>
+      <div className="tv__sides"><span>Tara approves</span><span>A person approves</span></div>
+    </div>
+  )
+  return (
+    <div className="tv tv--bars">
+      <span className="tv__title">Most reported faults</span>
+      {[['Kettle', 92], ['E-bike', 58], ['Blender', 34]].map(([n, h], j) => (
+        <div key={n} className={`tv__col${j === 0 ? ' is-top' : ''}`} style={v({ '--h': `${h}%`, '--r': j })}>
+          <b /><span>{n}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** Benefits by team: what Tara does for each team, with one simple picture each. */
+export function TeamCards() {
+  return (
+    <ul className="tc tm">
+      {teams.map((t, i) => (
+        <li key={t.role} className="tc__card" data-reveal="" style={v({ '--i': i % 2, '--d': '.35s' })}>
+          <div className="tc__copy">
+            <span className="tc__tag tc__tag--know"><i aria-hidden="true" />{t.role}</span>
+            <h3>{t.title}</h3>
+            <p>{t.body}</p>
+          </div>
+          <div className={`tc__art ${TEAM_ART[i]}`} aria-hidden="true">
+            <TeamVisual i={i} />
+          </div>
+        </li>
+      ))}
+    </ul>
   )
 }

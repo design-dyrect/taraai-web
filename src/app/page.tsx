@@ -7,10 +7,10 @@ import { FaqList, Nav, RevealObserver } from '@/components/ui/client'
 import { CompareLists, FeatureSubs } from '@/components/ui/story'
 import { GoLive } from '@/components/ui/golive'
 import { SunriseCta } from '@/components/ui/sunrise'
-import { ClaimRecordCard } from '@/components/ui/proof'
+import { ClaimRecordCard, TeamCards } from '@/components/ui/proof'
 import { ChannelsMedia, DecisionMedia, HeroMedia, ReviewMedia, TroubleshootMedia } from '@/components/motion/MediaScenes'
 import { IndustryArt } from '@/components/motion/products'
-import { capabilities, faqs, features, industries, teams } from '@/content/home'
+import { capabilities, faqs, features, industries } from '@/content/home'
 import './system.css'
 
 const stagger = (i: number) => ({ '--i': i }) as CSSProperties
@@ -251,15 +251,7 @@ export default function Home() {
               <Pill>Benefits by team</Pill>
               <h2 id="tm-title" className="h2">Less manual warranty work for support, warranty, finance and product teams</h2>
             </div>
-            <ul className="teams reveal">
-              {teams.map((t, i) => (
-                <li key={t.role} className="team">
-                  <span className="team__icon"><Icon name={(['users', 'shieldCheck', 'chartColumn', 'search'] as const)[i]} size={20} /></span>
-                  <h3>{t.role}</h3>
-                  <p>{t.body}</p>
-                </li>
-              ))}
-            </ul>
+            <TeamCards />
           </div>
         </section>
 
