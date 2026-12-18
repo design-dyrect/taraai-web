@@ -696,3 +696,209 @@ ul, ol { padding: 0; list-style: none; }
 .rec__log li:first-child { border-top: 0; }
 .rec__log li small { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-3); margin-bottom: 2px; }
 .rec__ic { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--tile-bg); color: var(--tile-fg); }
+
+/* =========================================================
+   Tara style guide v1 (see /style-guide). Tara means star: a star rising at dusk.
+   Ink is the voice (type, primary buttons, your team and the record).
+   Ember is Tara's light: the star, a decision, progress moving. One per screen.
+   Cream is the paper. Dusk only opens the page (hero) and closes it (footer).
+   Glass only where something floats over the gradient or a photo.
+   ========================================================= */
+:root {
+  --ink-900: #1A0F0A; --ink-800: #2A1A11; --ink-700: #3D2A1E;
+  --ember-900: #7A2A0C; --ember-700: #C2410C; --ember-500: #F25F1C; --ember-400: #FF7A2E; --peach: #FFC9A3;
+  --cream: #F8F4EE; --sand: #F2ECE4; --clay: #E6DDD2; --surface: #FFFFFF;
+  --text-inverse: #FFF6EF;
+
+  /* legacy names mapped onto the guide, so older rules follow it */
+  --black: var(--ink-900); --ink: var(--ink-900); --ink-2: #5C4F47; --ink-3: #7A6C63;
+  --paper: var(--cream); --paper-2: var(--sand); --card: var(--surface); --band: var(--sand); --band-hero: var(--sand);
+  --ember: var(--ember-700); --ember-hover: var(--ember-500); --ember-ink: var(--ember-700); --ember-soft: rgba(242,95,28,.12);
+  --tile-bg: var(--sand); --tile-fg: var(--ink-900);
+  --line: rgba(20,10,5,.08);
+  --success: #1F6B37; --warning: #9A5B00; --danger: #B42318;
+
+  --e-ring: 0 0 0 1px rgba(20,10,5,.06);
+  --e-card: var(--e-ring), 0 1px 2px rgba(20,10,5,.04), 0 18px 40px -28px rgba(80,30,5,.25);
+  --e-lift: var(--e-ring), 0 1px 2px rgba(20,10,5,.05), 0 24px 44px -26px rgba(80,30,5,.34);
+  --e-glow: 0 10px 30px -10px rgba(242,95,28,.6);
+  --shadow: var(--e-card); --shadow-lift: var(--e-lift);
+
+  --glass-dark: rgba(26,15,10,.42); --glass-dark-edge: rgba(255,240,228,.14);
+  --glass-light: rgba(255,250,246,.62); --glass-light-edge: rgba(255,255,255,.7);
+  --glass: var(--glass-light);
+
+  --font-display: var(--font-archivo), 'Archivo', system-ui, sans-serif;
+  --font-sans: var(--font-figtree), 'Figtree', system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace;
+
+  --ease-enter: cubic-bezier(.16,1,.3,1); --ease-respond: cubic-bezier(.2,.8,.2,1); --ease-move: cubic-bezier(.65,0,.35,1);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body { background: var(--cream); color: var(--ink-900); font-family: var(--font-sans); }
+
+/* ---------- Type ---------- */
+.h1, .h2 { font-family: var(--font-display); color: var(--ink-900); text-wrap: balance; }
+.h1 { font-weight: 900; font-stretch: 125%; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.015em; }
+.h2 { font-weight: 800; font-stretch: 112%; font-size: clamp(30px, 3.8vw, 52px); line-height: 1.06; letter-spacing: -0.015em; }
+.h2--feature { font-size: clamp(26px, 2.8vw, 38px); }
+.h2--cta { font-size: clamp(30px, 4vw, 52px); }
+h3 { font-family: var(--font-sans); }
+.lead { color: var(--ink-2); }
+.h1 em, .h2 em { color: inherit; }
+.section-head--center { max-width: 900px; }
+
+/* ---------- Pill: section eyebrow, ember four-point star ---------- */
+.pill { background: var(--surface); border: 0; box-shadow: var(--e-ring); border-radius: 10px; height: 32px; font-size: 13.5px; font-weight: 600; color: var(--ink-900); }
+.pill__dot { width: 11px; height: 11px; border-radius: 0; background: var(--ember-500); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+
+/* ---------- Buttons: 14px soft rectangles, one primary per view ---------- */
+.btn { height: 50px; padding: 0 24px; border-radius: 14px; font-family: var(--font-sans); font-size: 16px; font-weight: 600; letter-spacing: -0.005em; border: 0; transition: transform 160ms var(--ease-respond), background-color 160ms var(--ease-respond), box-shadow 160ms var(--ease-respond), color 160ms; }
+.btn svg { transition: transform 160ms var(--ease-respond); }
+.btn--sm { height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14.5px; }
+.btn--primary { background: var(--ink-900); color: var(--text-inverse); box-shadow: 0 8px 20px -12px rgba(26,15,10,.6); }
+.btn--primary:hover { background: var(--ink-800); transform: translateY(-1px); }
+.btn--secondary { background: transparent; color: var(--ink-900); border: 0; box-shadow: inset 0 0 0 1.5px var(--ink-900); }
+.btn--secondary:hover { background: rgba(26,15,10,.05); border: 0; }
+.btn--ember { background: var(--ember-700); color: #fff; }
+.btn--ember:hover { background: var(--ember-700); box-shadow: var(--e-glow); transform: translateY(-1px); }
+.btn--light { background: #fff; color: var(--ink-900); box-shadow: 0 0 0 1px rgba(20,10,5,.05), 0 4px 12px -6px rgba(80,30,5,.3); }
+.btn--light:hover { background: var(--cream); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--ember-700); outline-offset: 2px; }
+
+/* ---------- Glass nav: dark glass over the dusk hero, light glass over cream ---------- */
+.nav { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; padding-top: 14px; box-shadow: none; }
+.nav.is-scrolled { box-shadow: none; }
+.nav__inner { width: calc(100% - 2 * var(--gutter)); max-width: calc(var(--max) + 20px); height: 64px; padding: 0 10px 0 20px; border-radius: 18px;
+  background: var(--glass-light); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 0 0 1px var(--glass-light-edge), 0 18px 40px -28px rgba(80,30,5,.3); transition: background 300ms, box-shadow 300ms, color 300ms; }
+.nav__links { color: var(--ink-2); font-weight: 500; }
+.nav__links a:hover { color: var(--ink-900); }
+.logo { font-family: var(--font-display); font-weight: 800; font-stretch: 112%; letter-spacing: -0.01em; font-size: 22px; }
+.logo__mark { filter: none; }
+.nav__menu-btn { border-radius: 10px; border: 0; box-shadow: inset 0 0 0 1px rgba(20,10,5,.14); }
+.nav--on-dark .nav__inner { background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--glass-dark-edge); color: var(--text-inverse); }
+.nav--on-dark .nav__links { color: rgba(255,246,239,.78); }
+.nav--on-dark .nav__links a:hover { color: #fff; }
+.nav--on-dark .btn--primary { background: #fff; color: var(--ink-900); box-shadow: none; }
+.nav--on-dark .nav__menu-btn { box-shadow: inset 0 0 0 1px rgba(255,246,239,.3); }
+@supports not (backdrop-filter: blur(1px)) { .nav__inner { background: rgba(248,244,238,.94); } .nav--on-dark .nav__inner { background: rgba(26,15,10,.92); } }
+.mobile-menu { inset: 90px 0 0 0; background: rgba(248,244,238,.94); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: var(--ink-900); }
+
+/* ---------- Hero: dusk. Headline in the dark sky, the product scene where the light rises ---------- */
+.hero { margin-top: -92px; padding-top: 156px; background: var(--cream); }
+@media (min-width: 1040px) { .hero { padding-top: 172px; } }
+.hero__copy::before { display: none; }
+.hero--dusk { background: var(--grain), linear-gradient(180deg, #1A0F0A 0%, #22120A 30%, #4A1A08 46%, #7A2A0C 56%, #C2410C 66%, #F25F1C 74%, #FFC9A3 88%, #F8F4EE 100%); background-blend-mode: soft-light, normal; padding-bottom: 96px; }
+.hero--dusk .h1 { color: var(--text-inverse); }
+.hero--dusk .lead { color: rgba(255,246,239,.8); }
+.hero--dusk .pill { background: var(--glass-dark); color: var(--text-inverse); box-shadow: inset 0 0 0 1px var(--glass-dark-edge); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.hero--dusk .btn--primary { background: #fff; color: var(--ink-900); box-shadow: 0 0 0 1px rgba(20,10,5,.05), 0 8px 24px -10px rgba(0,0,0,.5); }
+.hero--dusk .btn--primary:hover { background: var(--cream); }
+.hero--dusk .btn--secondary { color: var(--text-inverse); box-shadow: inset 0 0 0 1.5px rgba(255,246,239,.5); }
+.hero--dusk .btn--secondary:hover { background: rgba(255,246,239,.08); box-shadow: inset 0 0 0 1.5px #fff; }
+.hero--dusk .media { box-shadow: 0 40px 80px -40px rgba(26,15,10,.7); }
+.hero--center { position: relative; isolation: isolate; }
+.hero--center .hero__grid { grid-template-columns: 1fr !important; justify-items: center; gap: 64px; }
+.hero--center .hero__copy { justify-items: center; text-align: center; max-width: 960px; }
+.hero--center .pill { justify-self: center; }
+.hero--center .h1 { font-size: clamp(34px, 4.6vw, 64px); }
+.hero--center .lead { max-width: 720px; margin: 0 auto; }
+.hero--center .hero__actions { justify-content: center; }
+.hero--center .hero__visual { width: 100%; max-width: 860px; }
+.hero--center .media { --ratio: 16 / 10 !important; }
+
+/* ---------- Surfaces: cream page, sand for alternating bands, white cards ---------- */
+.section--band { background: var(--sand); }
+.section--alt { background: var(--cream); }
+.block, .statband { background: transparent; }
+.trust { background: var(--cream); }
+.trust__row { box-shadow: var(--e-card); background: var(--surface); }
+.trust__item { background: var(--surface); }
+.hero__proof-mark { background: var(--sand); }
+.icon-tile { background: var(--sand); color: var(--ink-900); }
+
+/* ---------- Comparison: generic AI recedes in sand, Tara is the white card with an ink edge ---------- */
+.vs__col--generic { background: var(--sand); }
+.vs__col--generic .vs__head, .vs__col--generic .vs__row { border-color: rgba(20,10,5,.07); }
+.vs__col--generic .vs__row b { color: var(--ink-2); }
+.vs__col--generic .vs__row p { color: var(--ink-3); }
+.vs__badge--generic { color: var(--ink-3); }
+.vs__mark--x { background: var(--clay); color: var(--ink-3); }
+.vs__badge--tara { filter: none; box-shadow: none; }
+
+/* ---------- Trained on data: Tara's knowledge (peach, Tara's light) + yours (sand) = the answer (ink) ---------- */
+.flow3 { --know: var(--ink-900); --know-bg: #FDE3CF; --you: var(--ink-900); --you-bg: var(--sand); }
+.flow3__step { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100.00 50.00 L99.91 65.64 L99.64 71.72 L99.18 76.27 L98.54 80.00 L97.71 83.18 L96.69 85.94 L95.47 88.37 L94.04 90.51 L92.39 92.39 L90.51 94.04 L88.37 95.47 L85.94 96.69 L83.18 97.71 L80.00 98.54 L76.27 99.18 L71.72 99.64 L65.64 99.91 L50.00 100.00 L34.36 99.91 L28.28 99.64 L23.73 99.18 L20.00 98.54 L16.82 97.71 L14.06 96.69 L11.63 95.47 L9.49 94.04 L7.61 92.39 L5.96 90.51 L4.53 88.37 L3.31 85.94 L2.29 83.18 L1.46 80.00 L0.82 76.27 L0.36 71.72 L0.09 65.64 L0.00 50.00 L0.09 34.36 L0.36 28.28 L0.82 23.73 L1.46 20.00 L2.29 16.82 L3.31 14.06 L4.53 11.63 L5.96 9.49 L7.61 7.61 L9.49 5.96 L11.63 4.53 L14.06 3.31 L16.82 2.29 L20.00 1.46 L23.73 0.82 L28.28 0.36 L34.36 0.09 L50.00 0.00 L65.64 0.09 L71.72 0.36 L76.27 0.82 L80.00 1.46 L83.18 2.29 L85.94 3.31 L88.37 4.53 L90.51 5.96 L92.39 7.61 L94.04 9.49 L95.47 11.63 L96.69 14.06 L97.71 16.82 L98.54 20.00 L99.18 23.73 L99.64 28.28 L99.91 34.36 L100.00 50.00Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100.00 50.00 L99.91 65.64 L99.64 71.72 L99.18 76.27 L98.54 80.00 L97.71 83.18 L96.69 85.94 L95.47 88.37 L94.04 90.51 L92.39 92.39 L90.51 94.04 L88.37 95.47 L85.94 96.69 L83.18 97.71 L80.00 98.54 L76.27 99.18 L71.72 99.64 L65.64 99.91 L50.00 100.00 L34.36 99.91 L28.28 99.64 L23.73 99.18 L20.00 98.54 L16.82 97.71 L14.06 96.69 L11.63 95.47 L9.49 94.04 L7.61 92.39 L5.96 90.51 L4.53 88.37 L3.31 85.94 L2.29 83.18 L1.46 80.00 L0.82 76.27 L0.36 71.72 L0.09 65.64 L0.00 50.00 L0.09 34.36 L0.36 28.28 L0.82 23.73 L1.46 20.00 L2.29 16.82 L3.31 14.06 L4.53 11.63 L5.96 9.49 L7.61 7.61 L9.49 5.96 L11.63 4.53 L14.06 3.31 L16.82 2.29 L20.00 1.46 L23.73 0.82 L28.28 0.36 L34.36 0.09 L50.00 0.00 L65.64 0.09 L71.72 0.36 L76.27 0.82 L80.00 1.46 L83.18 2.29 L85.94 3.31 L88.37 4.53 L90.51 5.96 L92.39 7.61 L94.04 9.49 L95.47 11.63 L96.69 14.06 L97.71 16.82 L98.54 20.00 L99.18 23.73 L99.64 28.28 L99.91 34.36 L100.00 50.00Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; box-shadow: none !important; padding: 56px 44px 60px; }
+.flow3__step--know { background: linear-gradient(160deg, #FFC9A3 0%, #FDE3CF 55%, #FBEEE3 100%); }
+.flow3__step--you { background: var(--sand); }
+.flow3__step--out { background: var(--ink-900); color: var(--text-inverse); --ink: var(--text-inverse); --ink-2: rgba(255,246,239,.72); --paper-2: rgba(255,246,239,.08); }
+.flow3__step--know .flow3__tag, .flow3__step--you .flow3__tag { background: var(--surface); color: var(--ink-900); }
+.flow3__step--know .flow3__tag i { background: var(--ember-500); }
+.flow3__step--you .flow3__tag i { background: var(--ink-900); }
+.flow3__step--out .flow3__tag { background: var(--text-inverse); color: var(--ink-900); }
+.flow3__step--out .flow3__tag i { background: var(--ember-500); }
+.flow3__step--know .flow3__chips li, .flow3__step--you .flow3__chips li { background: rgba(255,255,255,.78); color: var(--ink-900); }
+.flow3__step--out .flow3__eg q { background: rgba(255,246,239,.08); color: var(--text-inverse); }
+.flow3__step--out .flow3__src--know, .flow3__step--out .flow3__src--you { background: rgba(255,246,239,.08); color: rgba(255,246,239,.86); border-color: rgba(255,246,239,.4); }
+.flow3__op { background: var(--surface); box-shadow: var(--e-ring); color: var(--ink-900); }
+#training > .container { max-width: calc(1360px + var(--gutter) * 2); }
+#training .block { padding-left: 0; padding-right: 0; }
+@media (min-width: 1040px) { .flow3 { grid-template-columns: 1fr auto 1fr auto 1.08fr; gap: 10px; } .flow3__step { padding: 64px 60px 68px; } }
+@media (max-width: 1039px) { .flow3__step { padding: 48px 34px 52px; } }
+
+/* ---------- Go-live chain on sand: outlined steps turn into white cards as an ink line reaches them;
+   the line's leading point is ember (Tara moving), and the last step lands in ink (automation on) ---------- */
+.sky-band { background: var(--sand); }
+.sky-band .tl__rail { display: none; }
+.sky-band .tl__dot { border-radius: 50%; }
+.sky-band .tl--chain { gap: 28px; }
+@media (min-width: 960px) { .sky-band .tl--chain { gap: 44px; } }
+.sky-band .tl--chain .tl__step { padding: 30px 28px 32px; border-radius: 20px; background: transparent; box-shadow: inset 0 0 0 1px rgba(20,10,5,.12);
+  transition: background 600ms var(--ease-move), box-shadow 600ms var(--ease-move), color 600ms; }
+.sky-band .tl--chain .tl__step > h3, .sky-band .tl--chain .tl__step > p { opacity: .45; transition: opacity 600ms, color 600ms; }
+.sky-band .tl--chain .tl__step.is-on > h3, .sky-band .tl--chain .tl__step.is-on > p { opacity: 1; }
+.sky-band .tl--chain .tl__step.is-on { background: var(--surface); box-shadow: var(--e-card); }
+.sky-band .tl--chain .tl__step:last-child.is-on { background: var(--ink-900); color: var(--text-inverse); box-shadow: 0 24px 48px -24px rgba(26,15,10,.55); }
+.sky-band .tl--chain .tl__step:last-child.is-on p { color: rgba(255,246,239,.72); }
+.sky-band .tl--chain .tl__step:last-child.is-on .tl__dot { background: var(--ember-500); color: var(--ink-900); border-color: var(--ember-500); }
+.sky-band .tl--chain .tl__dot { background: transparent; transition: background 500ms, color 500ms, border-color 500ms; }
+.sky-band .tl--chain .tl__step.is-on .tl__dot { background: var(--surface); color: var(--ink-900); border-color: var(--ink-900); }
+@media (max-width: 959px) { .sky-band .tl--chain .tl__step { padding-left: 80px; } .sky-band .tl--chain .tl__step .tl__dot { left: 18px; top: 26px; } }
+.tl__link { position: absolute; pointer-events: none; }
+.tl__link::before { content: ''; position: absolute; inset: 0; background: rgba(20,10,5,.12); border-radius: 2px; }
+.tl__link i { position: absolute; background: var(--ink-900); border-radius: 2px; }
+.tl__link i::after { content: ''; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--ember-500); box-shadow: 0 0 10px rgba(242,95,28,.6); opacity: calc(var(--l) * (1 - var(--l)) * 4); }
+@media (min-width: 960px) { .tl__link { left: 100%; top: 53px; width: 44px; height: 2px; } .tl__link i { left: 0; top: 0; bottom: 0; width: calc(var(--l) * 100%); } .tl__link i::after { right: -4px; top: -3px; } }
+@media (max-width: 959px) { .tl__link { top: 100%; left: 41px; width: 2px; height: 28px; } .tl__link i { left: 0; right: 0; top: 0; height: calc(var(--l) * 100%); } .tl__link i::after { left: -3px; bottom: -4px; } }
+@media (prefers-reduced-motion: reduce) { .sky-band .tl--chain .tl__step { transition: none; } }
+
+/* ---------- Final call to action: ink card with one ember glow ---------- */
+.cta__card, .cta__card--ember { background: radial-gradient(70% 80% at 50% 120%, rgba(242,95,28,.5), rgba(255,201,163,.18) 45%, transparent 72%), var(--ink-900); color: var(--text-inverse); box-shadow: 0 40px 80px -40px rgba(26,15,10,.6); }
+.cta__card::before { display: none; }
+.cta__card .h2 { color: var(--text-inverse); }
+.cta__card .lead { color: rgba(255,246,239,.74); }
+.cta__card .btn--primary { background: #fff; color: var(--ink-900); box-shadow: var(--e-glow); }
+.cta__card .btn--primary:hover { background: var(--cream); }
+.cta__card .btn--secondary { color: var(--text-inverse); box-shadow: inset 0 0 0 1.5px rgba(255,246,239,.5); }
+.cta__card .btn--secondary:hover { background: rgba(255,246,239,.08); box-shadow: inset 0 0 0 1.5px #fff; }
+
+/* ---------- Footer: the dusk in reverse. Light glass card over the warm light, the Tara mark set in the dark ---------- */
+.footer { padding: 40px 0 0; color: var(--ink-2); background: var(--grain), linear-gradient(180deg, #F8F4EE 0%, #FFC9A3 30%, #F25F1C 50%, #7A2A0C 66%, #2A1309 80%, #1A0F0A 100%); background-blend-mode: soft-light, normal; overflow: hidden; }
+.footer::before { display: none; }
+.footer__card { padding: clamp(28px, 4vw, 52px); border-radius: 28px; background: var(--glass-light); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: inset 0 0 0 1px var(--glass-light-edge), 0 24px 60px -40px rgba(80,30,5,.45); }
+@supports not (backdrop-filter: blur(1px)) { .footer__card { background: rgba(248,244,238,.96); } }
+.footer__top, .footer__bottom { border-color: rgba(20,10,5,.08); }
+.footer__brand p { color: var(--ink-2); }
+.footer__cta p, .footer h4, .footer__bottom { color: var(--ink-3); }
+.footer h4 { font-family: var(--font-mono); font-weight: 500; letter-spacing: .08em; }
+.footer ul a { color: var(--ink-900); }
+.footer ul a:hover { color: var(--ember-700); }
+.footer__grid { padding-bottom: 40px; }
+.footer__mega { display: flex; align-items: center; justify-content: center; gap: 0.02em; margin-top: 72px; margin-bottom: -0.16em; font-family: var(--font-display); font-stretch: 125%; font-size: clamp(96px, 22vw, 360px); font-weight: 900; line-height: .8; letter-spacing: -0.03em; color: var(--text-inverse); user-select: none; pointer-events: none; }
+.footer__megamark { width: 0.95em; height: 0.95em; flex: none; filter: none; }
+
+/* ---------- Mono for labels and data ---------- */
+.eyebrow, .tag-mono, code, kbd { font-family: var(--font-mono); }
+/* Two-column heroes (inner pages): narrower column, so the wide display face steps down a size */
+.hero:not(.hero--center) .h1, .page-hero .h1 { font-size: clamp(32px, 3.6vw, 52px); font-stretch: 112%; line-height: 1.04; }

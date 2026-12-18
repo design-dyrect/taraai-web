@@ -1,0 +1,115 @@
+/* =========================================================
+   SunriseCta: light-flood scene that closes the home page.
+   cream = calm space; ink lead = your team and the record; ember sun = Tara acting,
+   light floods as automation takes over; night = the claim is settled, the CTA rises in.
+   Static stack by default (no JS, reduced motion); .is-live (set by JS) turns on the scroll scene.
+   ========================================================= */
+.sun { --sun-day: #F8F4EE; --sun-halo: #FFC9A3; --sun-core: #E8500E; --sun-night: #140A05; --sun-ink: #1A0F0A; --sun-key: #FFF6EF;
+  position: relative; background: var(--sun-night); color: var(--sun-key); }
+
+.sun__stage { position: relative; isolation: isolate; container-type: inline-size; overflow: clip; }
+
+/* ---------- Type ---------- */
+.sun__copy { position: relative; z-index: 4; width: 100%; }
+.sun__type { display: grid; }
+.sun__lines { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; align-items: center; gap: .06em; margin: 0;
+  padding-inline: var(--gutter, 20px); text-align: center; font-family: var(--font-display); font-weight: 600; line-height: 1;
+  letter-spacing: -0.045em; font-stretch: 100%; text-wrap: balance; }
+.sun__lead, .sun__key { display: block; max-width: 100%; }
+.sun__lead { font-size: clamp(2.5rem, 7.4cqw, 8rem); color: var(--sun-ink); }
+.sun__key { font-size: clamp(3rem, 9.6cqw, 10.5rem); color: var(--sun-key); }
+.sun__soft { display: none; pointer-events: none; user-select: none; }
+
+/* ---------- The real CTA, always styled for the dark ---------- */
+.sun__cta { display: grid; justify-items: center; gap: 18px; width: 100%; max-width: calc(760px + var(--gutter, 20px) * 2); margin: 0 auto;
+  padding: 0 var(--gutter, 20px); text-align: center; }
+.sun__cta .h2 { color: var(--sun-key); text-wrap: balance; margin: 0; }
+.sun__cta .lead { color: rgba(255, 240, 228, .8); max-width: 40rem; margin: 0; text-wrap: pretty; }
+.sun__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.sun__cta .btn--primary { background: #fff; color: var(--sun-ink); box-shadow: 0 0 0 1px rgba(20,10,5,.05), 0 10px 28px -12px rgba(0,0,0,.6); }
+.sun__cta .btn--primary:hover { background: var(--sun-day); }
+.sun__cta .btn--secondary { background: transparent; color: var(--sun-key); border: 0; box-shadow: inset 0 0 0 1.5px rgba(255,246,239,.5); }
+.sun__cta .btn--secondary:hover { background: rgba(255,246,239,.08); box-shadow: inset 0 0 0 1.5px #fff; }
+.sun__cta .btn:focus-visible { outline: 2px solid #FFB98A; outline-offset: 3px; }
+
+/* ---------- Layers (only drawn in the live scene) ---------- */
+.sun__ground, .sun__sun, .sun__night, .sun__grain { display: none; }
+
+/* ---------- STATIC: cream -> ember -> night, everything visible ---------- */
+.sun:not(.is-live) .sun__stage { background: var(--sun-night); }
+.sun:not(.is-live) .sun__stage::after { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background-image: var(--grain); opacity: .22; mix-blend-mode: overlay; }
+.sun:not(.is-live) .sun__lines { gap: 0; padding-inline: 0; }
+.sun:not(.is-live) .sun__lead { width: 100%; padding: clamp(96px, 16vh, 168px) var(--gutter, 20px) clamp(40px, 7vh, 72px);
+  background: linear-gradient(180deg, var(--sun-day) 0%, var(--sun-day) 55%, var(--sun-halo) 100%); }
+.sun:not(.is-live) .sun__key { width: 100%; padding: clamp(96px, 14vh, 150px) var(--gutter, 20px) clamp(96px, 14vh, 150px);
+  background: linear-gradient(180deg, var(--sun-halo) 0, #FF7A2E 44px, var(--sun-core) 92px, var(--sun-core) calc(100% - 110px), #7A2A0C calc(100% - 30px), #2A1309 100%); }
+.sun:not(.is-live) .sun__cta { padding-top: clamp(64px, 10vh, 112px); padding-bottom: clamp(96px, 14vh, 160px); max-width: none;
+  background: linear-gradient(180deg, #2A1309 0, var(--sun-night) 90px); }
+.sun:not(.is-live) .sun__cta > * { max-width: 760px; }
+
+/* ---------- LIVE: tall section, sticky 100svh stage, values set per frame from scroll progress ---------- */
+.sun.is-live { --sun-s: .5; --sun-y: 0px; --sun-o: 1; --halo-o: 1; --core-o: 0; --nightg-o: 0; --night-y: -150vh;
+  --k0: 1; --k1: 0; --k2: 0; --k3: 0; --l0: 0; --l1: 0; --l2: 0; --l3: 1; --k-s: 1.05; --k-y: 0px; --l-s: 1; --l-y: 0px; --cta-o: 0; --cta-y: 28px; --cta-top: 100%;
+  height: 330vh; height: 330svh; background: transparent; }
+.sun.is-live .sun__stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-items: center; contain: layout paint; }
+
+.sun.is-live .sun__ground, .sun.is-live .sun__grain { display: block; position: absolute; inset: 0; pointer-events: none; }
+.sun__ground--day { z-index: 0; background: var(--sun-day); }
+.sun__ground--core { z-index: 0; background: var(--sun-core); opacity: var(--core-o); will-change: opacity; }
+.sun__ground--night { z-index: 0; background: var(--sun-night); opacity: var(--nightg-o); will-change: opacity; }
+
+/* The sun: its centre starts on the bottom edge of the stage */
+.sun.is-live .sun__sun { display: block; position: absolute; z-index: 1; width: 150%; height: 150%; top: 100%; left: 50%; pointer-events: none;
+  opacity: var(--sun-o); transform: translate(-50%, -50%) translate3d(0, var(--sun-y), 0) scale(var(--sun-s)); will-change: transform, opacity; }
+.sun__halo, .sun__core { position: absolute; border-radius: 50%; }
+.sun__halo { inset: 11.25%; background: var(--sun-halo); filter: blur(6.5cqw); opacity: var(--halo-o); }
+.sun__core { inset: 20%; background: var(--sun-core); filter: blur(4.5cqw); }
+
+/* Night: a soft-edged dark sheet that sweeps down from the top */
+.sun.is-live .sun__night { display: block; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 200%; pointer-events: none;
+  transform: translate3d(0, var(--night-y), 0); will-change: transform; }
+.sun__night > i { position: absolute; inset: -30% -25% 40%; background: var(--sun-night); border-radius: 0 0 50% 50% / 0 0 22% 22%; filter: blur(10vh); filter: blur(10svh); }
+
+.sun__grain { z-index: 3; background-image: var(--grain); opacity: .22; mix-blend-mode: overlay; }
+
+/* Type in the live scene: blurred copies stacked under the sharp line for the focus pull */
+.sun.is-live .sun__copy { grid-area: 1 / 1; align-self: center; }
+.sun.is-live .sun__type { padding-top: 4vh; padding-top: 4svh; }
+.sun.is-live .sun__soft { display: flex; }
+.sun.is-live.is-flat .sun__soft { display: none; }
+.sun.is-live .sun__lead { opacity: var(--l3); transform: translate3d(0, var(--l-y), 0) scale(var(--l-s)); transform-origin: 50% 100%; will-change: transform, opacity; }
+.sun.is-live .sun__key { opacity: var(--k3); transform: translate3d(0, var(--k-y), 0) scale(var(--k-s)); transform-origin: 50% 0; will-change: transform, opacity; }
+.sun.is-live .sun__soft--1 .sun__lead { opacity: var(--l0); filter: blur(6px); }
+.sun.is-live .sun__soft--2 .sun__lead { opacity: var(--l1); filter: blur(3.4px); }
+.sun.is-live .sun__soft--3 .sun__lead { opacity: var(--l2); filter: blur(1.5px); }
+.sun.is-live .sun__soft--1 .sun__key { opacity: var(--k0); filter: blur(8px); }
+.sun.is-live .sun__soft--2 .sun__key { opacity: var(--k1); filter: blur(4px); }
+.sun.is-live .sun__soft--3 .sun__key { opacity: var(--k2); filter: blur(1.5px); }
+
+/* Nav marker: covers the part of the tall section scrolled while night is down (p > .7) */
+.sun__navmark { display: none; }
+.sun.is-live .sun__navmark { display: block; position: absolute; left: 0; right: 0; bottom: 0; top: calc((100% - 100vh) * .7); top: calc((100% - 100svh) * .7); pointer-events: none; visibility: hidden; }
+
+.sun.is-live .sun__cta { position: absolute; left: 0; right: 0; top: var(--cta-top); opacity: var(--cta-o); transform: translate3d(0, var(--cta-y), 0); pointer-events: none; }
+.sun.is-live.is-cta .sun__cta { pointer-events: auto; }
+/* Keyboard focus always shows the CTA (the script also scrolls to the end of the scene) */
+.sun.is-live .sun__cta:focus-within { opacity: 1; transform: none; pointer-events: auto; }
+
+/* ---------- Phones: narrower sun, stronger blur, shorter scroll ---------- */
+@media (max-width: 767px) {
+  .sun.is-live { height: 300vh; height: 300svh; }
+  .sun.is-live .sun__sun { width: 240%; height: 100%; }
+  .sun__halo { filter: blur(13cqw); }
+  .sun__core { filter: blur(9cqw); }
+  .sun.is-live .sun__soft--1 .sun__lead { filter: blur(4px); }
+  .sun.is-live .sun__soft--2 .sun__lead { filter: blur(2.3px); }
+  .sun.is-live .sun__soft--3 .sun__lead { filter: blur(1px); }
+  .sun.is-live .sun__soft--1 .sun__key { filter: blur(5px); }
+  .sun.is-live .sun__soft--2 .sun__key { filter: blur(2.5px); }
+  .sun.is-live .sun__soft--3 .sun__key { filter: blur(1px); }
+  .sun__cta { gap: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun.is-live { height: auto; }
+}

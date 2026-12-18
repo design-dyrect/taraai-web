@@ -10,6 +10,7 @@ import { FeatureSubs } from '@/components/ui/story'
 import { hero, sections, securityFaqs } from '@/content/security'
 import '../features/features.css'
 import './security.css'
+import '../system.css'
 
 const title = 'Security and Compliance for AI Warranty Claims | Tara'
 const description =
@@ -36,7 +37,7 @@ export default function SecurityPage() {
 
       <main id="main" className="fp sx-page">
         {/* ---------- Hero ---------- */}
-        <section className="hero hero--features" aria-labelledby="hero-title">
+        <section className="hero hero--features" data-nav-dark="0.55" aria-labelledby="hero-title">
           <div className="container hero__grid">
             <div className="hero__copy">
               <Pill>{hero.pill}</Pill>
@@ -73,7 +74,7 @@ export default function SecurityPage() {
                     <h2 id={`${s.id}-title`} className="h2 h2--feature">{s.title}</h2>
                     <FeatureSubs id={s.id} subs={s.subs} />
                   </div>
-                  <div className="fpanel__visual"><SecurityScene scene={s.scene} /></div>
+                  <div className="fpanel__visual art"><SecurityScene scene={s.scene} /></div>
                 </article>
               ))}
             </div>

@@ -12,6 +12,7 @@ import { FeatureSubs } from '@/components/ui/story'
 import { hero, howFaqs, setup, steps } from '@/content/how-it-works'
 import '../features/features.css'
 import './how-it-works.css'
+import '../system.css'
 
 const title = 'How Warranty Claims Automation Works | Tara'
 const description =
@@ -46,7 +47,7 @@ export default function HowItWorksPage() {
 
       <main id="main" className="fp hw-page">
         {/* ---------- Hero ---------- */}
-        <section className="hero hero--features" aria-labelledby="hero-title">
+        <section className="hero hero--features" data-nav-dark="0.55" aria-labelledby="hero-title">
           <div className="container hero__grid">
             <div className="hero__copy">
               <Pill>{hero.pill}</Pill>
@@ -80,7 +81,7 @@ export default function HowItWorksPage() {
                     <h2 id={`${s.id}-title`} className="h2 h2--feature">{s.title}</h2>
                     <FeatureSubs id={s.id} subs={s.subs} />
                   </div>
-                  <div className="fpanel__visual"><HowScene id={s.id} /></div>
+                  <div className="fpanel__visual art"><HowScene id={s.id} /></div>
                 </article>
               ))}
             </div>

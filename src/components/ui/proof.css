@@ -1,0 +1,142 @@
+/* =========================================================
+   Proof sections on the home page: Training cards and the Control claim record.
+   Colour story: peach = what Tara knows, dawn = what you add (your knowledge warming it up),
+   ember night = Tara acting on both; ink = your team and the record.
+   Motion is one-shot, driven by .is-in from RevealObserver, and only when motion is allowed.
+   Without JS or with reduced motion everything is shown in its final state.
+   ========================================================= */
+
+/* ---------------- Training: three cards, + and = between them ---------------- */
+/* Each card and operator is its own [data-reveal] trigger (RevealObserver adds .is-in), so stacked
+   cards on mobile play as they scroll in. --i staggers the card rise, --d starts its rows. */
+.tc__card--know { --i: 0; --d: .35s; }
+.tc__card--you { --i: 1; --d: .42s; }
+.tc__card--out { --i: 2; --d: 1.05s; }
+.tc__op--plus { --d: .3s; }
+.tc__op--eq { --d: .95s; }
+@media (max-width: 1039px) {
+  /* Stacked: each card enters alone, so no cross-card wait; card 3 still fills quote, then both sources, then the outcome. */
+  .tc__card { --i: 0; --d: .3s; }
+  .tc__op { --d: .1s; }
+}
+
+.tc { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 14px; margin-top: clamp(36px, 5vw, 56px); }
+@media (min-width: 1040px) {
+  .tc { grid-template-columns: minmax(0, 1fr) 0 minmax(0, 1fr) 0 minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; row-gap: 0; }
+  .tc__card { grid-row: 1 / span 2; display: grid; grid-template-rows: subgrid; row-gap: 0; }
+  .tc__op { grid-row: 1; }
+}
+
+.tc__card { position: relative; display: flex; flex-direction: column; min-width: 0; background: #fff; border-radius: 28px; padding: 6px; box-shadow: var(--e-card);
+  transition: transform .32s var(--ease-quart), box-shadow .32s var(--ease-quart); }
+@media (hover: hover) and (pointer: fine) { .tc__card:hover { box-shadow: var(--e-lift); transform: translateY(-2px); } }
+
+/* Art panel sits on top visually; copy comes first in the source so headings read before the mock */
+.tc__art { order: -1; grid-row: 1; display: grid; place-items: center; min-height: clamp(260px, 24vw, 320px); padding: clamp(36px, 3.4vw, 48px) clamp(20px, 2.2vw, 30px); }
+.tc__copy { grid-row: 2; display: grid; gap: 10px; align-content: start; padding: 22px clamp(18px, 1.8vw, 24px) 26px; }
+.tc__copy h3 { font-size: clamp(19px, 1.7vw, 22px); line-height: 1.22; letter-spacing: -0.025em; color: var(--ink-900); text-wrap: balance; }
+.tc__copy p { font-size: 15.5px; line-height: 1.55; color: var(--text-2); text-wrap: pretty; }
+
+.tc__tag { justify-self: start; display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border-radius: 8px; font-size: 12.5px; font-weight: 650; letter-spacing: -0.005em; color: var(--ink-900); }
+.tc__tag i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.tc__tag--know { background: #FFE6D4; }
+.tc__tag--know i { background: #F2A06B; }
+.tc__tag--you { background: #F3EEE7; }
+.tc__tag--out { background: #FFF0E6; color: #C2410C; box-shadow: inset 0 0 0 1px rgba(194,65,12,.18); }
+.tc__tag--out i { background: var(--ember-500); }
+
+/* Mock cards */
+.tc__frag { width: 100%; max-width: 340px; }
+.tc__frag .frag__bar { color: var(--text-2); font-weight: 600; }
+.tc__rows { display: grid; padding: 8px 0; }
+.tc__rows .tc__row { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 16px; font-size: 14px; font-weight: 550; letter-spacing: -0.01em; color: var(--ink-900); }
+.tc__rows .tc__row + .tc__row { border-top: 1px solid rgba(20,10,5,.05); }
+.tc__check { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #FFE6D4; color: #C2410C; }
+.tc__file { flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: #F3EEE7; color: var(--ink-900); }
+.tc__grow { flex: 1; min-width: 0; }
+.tc__added { flex: none; color: #1F6B37; display: grid; place-items: center; }
+
+/* Card 3: a mini claim combining both sources */
+.frag.tc__frag--eg { font-size: 13.5px; }
+.tc__q { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-bottom: 1px solid rgba(20,10,5,.06); }
+.tc__q q { font-size: 14px; line-height: 1.45; font-weight: 550; letter-spacing: -0.01em; color: var(--ink-900); quotes: '\201C' '\201D'; }
+.tc__qic { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #F3EEE7; color: var(--ink-900); }
+.tc__ev { display: grid; gap: 10px; padding: 12px 16px 14px; }
+.tc__ev .tc__row { display: grid; gap: 5px; justify-items: start; line-height: 1.4; color: var(--ink-900); font-weight: 500; }
+.frag__foot.tc__out { min-height: 0; padding: 12px 16px; align-items: flex-start; justify-content: flex-start; gap: 9px; }
+.tc__out b { font-size: 13px; line-height: 1.4; font-weight: 650; color: var(--ink-900); letter-spacing: -0.01em; }
+.tc__spark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #FFF0E6; color: #C2410C; }
+
+/* + and = : zero-size grid items with a white chip centred on the gap */
+.tc__op { position: relative; width: 100%; height: 0; z-index: 2; }
+@media (min-width: 1040px) { .tc__op { width: 0; height: auto; } } /* desktop: spans the art row, so the chip sits centred on the panels */
+.tc__op b { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; color: var(--ink-900); font-size: 20px; font-weight: 600; line-height: 1;
+  box-shadow: 0 0 0 1px rgba(20,10,5,.07), 0 8px 20px -10px rgba(80,30,5,.4); }
+.tc__op--eq b { color: #C2410C; }
+
+/* ---------------- Control: the claim record Tara keeps ---------------- */
+.cr { display: grid; grid-template-columns: minmax(0, 1fr); background: #fff; border-radius: 28px; padding: 6px; box-shadow: var(--e-card); }
+@media (min-width: 1040px) { .cr { grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); } }
+.cr__art { display: grid; place-items: center; min-height: clamp(380px, 40vw, 520px); padding: clamp(40px, 5vw, 64px) clamp(18px, 4vw, 48px); }
+.cr__frag { width: 100%; max-width: 440px; }
+.frag__bar.cr__bar { color: var(--text-2); } /* text-3 is ~4.4:1 at 12.5px; text-2 passes AA */
+.cr__app { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; min-width: 0; }
+.cr__id { font-family: var(--font-mono); font-size: 12px; color: var(--text-2); }
+.cr__title { padding: 16px 18px 6px; }
+.cr__title b { font-size: 17px; font-weight: 650; letter-spacing: -0.02em; color: var(--ink-900); }
+.cr__log { display: grid; padding: 4px 10px 10px; }
+.cr__row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 20px; align-items: center; gap: 12px; padding: 9px 8px; border-radius: 12px; }
+.cr__row + .cr__row { box-shadow: 0 -1px 0 rgba(20,10,5,.05); }
+.cr__tile { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--ink-900); color: #FFF6EF; }
+.cr__txt { display: grid; gap: 1px; font-size: 14px; line-height: 1.38; font-weight: 550; letter-spacing: -0.01em; color: var(--ink-900); }
+.cr__txt small { font-size: 11.5px; font-weight: 600; letter-spacing: .01em; color: var(--text-2); }
+.cr__tick { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #E8F3EA; color: #1F6B37; }
+.frag__foot.cr__foot { justify-content: flex-start; }
+
+.cr__list { display: grid; gap: 26px; align-content: center; padding: clamp(28px, 4vw, 52px) clamp(20px, 3.6vw, 48px); }
+.cr__item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; }
+.cr__icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #FFF0E6; color: #C2410C; box-shadow: inset 0 0 0 1px rgba(194,65,12,.12); }
+.cr__item h3 { font-size: 18.5px; line-height: 1.25; letter-spacing: -0.02em; color: var(--ink-900); margin-bottom: 4px; }
+.cr__item p { font-size: 15.5px; line-height: 1.55; color: var(--text-2); text-wrap: pretty; }
+
+@media (max-width: 480px) {
+  .cr__row { grid-template-columns: 30px minmax(0, 1fr) 18px; gap: 10px; padding: 8px 4px; }
+  .cr__tile { width: 30px; height: 30px; }
+  .cr__log { padding: 4px 8px 8px; }
+  .cr__app { font-size: 12px; }
+}
+
+/* ---------------- Motion (only when allowed, only with JS) ---------------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Training: cards rise 70ms apart; rows fill 120ms apart; card 3 waits for both (its --d). */
+  .js .tc__card:not(.is-in),
+  .js .tc__op:not(.is-in) b { opacity: 0; }
+  .js .tc__card.is-in { animation: pf-rise .9s var(--ease-expo) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+  .js .tc__card.is-in .tc__row { animation: pf-row .4s var(--ease-quart) backwards; animation-delay: calc(var(--d, 0s) + var(--r, 0) * 120ms); }
+  .js .tc__card.is-in .tc__added { animation: pf-pop .32s var(--ease-expo) backwards; animation-delay: calc(var(--d, 0s) + var(--r, 0) * 120ms + .22s); }
+  .js .tc__card--out.is-in .chip { animation: pf-pop .35s var(--ease-expo) backwards; animation-delay: calc(var(--d, 0s) + var(--r, 0) * 120ms + .12s); }
+  .js .tc__op.is-in b { animation: pf-pop .45s var(--ease-expo) var(--d, 0s) backwards; }
+
+  /* Control: each record row ticks in 180ms apart; its tile flashes ember (Tara acting) then settles to ink (on record). */
+  .js .cr:not(.is-in) .cr__row,
+  .js .cr__list:not(.is-in) .cr__item,
+  .js .cr:not(.is-in) .cr__tick,
+  .js .cr:not(.is-in) .cr__foot { opacity: 0; }
+  .cr { --cr-d: .45s; } /* the list is its own trigger: beside the record on desktop (same moment), below it on mobile */
+  .js .cr.is-in .cr__row { animation: pf-row .4s var(--ease-quart) backwards; animation-delay: calc(var(--cr-d) + var(--r, 0) * 180ms); }
+  .js .cr.is-in .cr__tile { animation: pf-tile .7s var(--ease-io) backwards; animation-delay: calc(var(--cr-d) + var(--r, 0) * 180ms + .12s); }
+  .js .cr.is-in .cr__tick { animation: pf-pop .32s var(--ease-expo) backwards; animation-delay: calc(var(--cr-d) + var(--r, 0) * 180ms + .5s); }
+  .js .cr__list.is-in .cr__item { animation: pf-item .7s var(--ease-expo) backwards; animation-delay: calc(var(--cr-d) + var(--r, 0) * 180ms); }
+  .js .cr.is-in .cr__foot { animation: pf-row .4s var(--ease-quart) backwards; animation-delay: calc(var(--cr-d) + 4 * 180ms + .45s); }
+}
+
+@keyframes pf-rise { from { opacity: 0; transform: translate3d(0, 28px, 0); } }
+@keyframes pf-row { from { opacity: 0; transform: translate3d(0, 5px, 0); } }
+@keyframes pf-item { from { opacity: 0; transform: translate3d(0, 12px, 0); } }
+@keyframes pf-pop { from { opacity: 0; transform: scale(.6); } }
+@keyframes pf-tile {
+  0% { background: #FFF0E6; color: #C2410C; }
+  40% { background: #F25F1C; color: #fff; box-shadow: 0 0 0 4px rgba(242,95,28,.18); }
+  100% { background: var(--ink-900); color: #FFF6EF; box-shadow: 0 0 0 0 rgba(242,95,28,0); }
+}

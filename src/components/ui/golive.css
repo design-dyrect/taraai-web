@@ -1,0 +1,201 @@
+/* =========================================================
+   Go live: the light rises as you automate.
+   Cream = calm space before anything is switched on. Peach = what Tara has learned (dawn).
+   Ember = Tara acting: the sun rises with each step and, once automation is on (step 4), the stage
+   turns to ember night. Ink = your team and the record: lit cards, numbers and the line that joins them.
+
+   Three modes:
+   - Static (no JS or reduced motion): everything lit, on a cream > dawn > ember-night band.
+   - Flow (phones, short screens): same band, each step lights as it reaches the reading line.
+   - Pinned (>= 960 x 700, motion allowed): a sticky 100svh stage, driven by --p (0..1) from golive.tsx.
+   ========================================================= */
+
+.gl { position: relative; color: var(--ink-900); }
+.gl__stage { position: relative; isolation: isolate; overflow: clip; padding: var(--section-y) 0; }
+.gl__inner { position: relative; z-index: 1; }
+
+/* ---------- Band (static + flow): cream for the heading, dawn behind the steps, ember night under the CTA.
+   Top stops are anchored to the top, night stops to the bottom; the middle stops are clamped between them so a short
+   section never puts a stop before the previous one (which would turn the soft gradient into a hard colour edge). ---------- */
+.gl__sky { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg,
+    #F8F4EE 0,
+    #F8F4EE calc(var(--section-y) + 140px),
+    #FFEBDD calc(var(--section-y) + 300px),
+    #FFC9A3 clamp(calc(var(--section-y) + 300px), 42%, calc(100% - var(--section-y) - 560px)),
+    #F79A62 clamp(calc(var(--section-y) + 300px), 54%, calc(100% - var(--section-y) - 480px)),
+    #C2410C calc(100% - var(--section-y) - 430px),
+    #4A1A08 calc(100% - var(--section-y) - 330px),
+    #140A05 calc(100% - var(--section-y) - 220px),
+    #140A05 calc(100% - var(--section-y) + 6px),
+    #7A2A0C calc(100% - var(--section-y) * .55),
+    #F25F1C calc(100% - var(--section-y) * .3),
+    #FFC9A3 calc(100% - var(--section-y) * .12),
+    #F8F4EE 100%); }
+@media (min-width: 960px) {
+  .gl__sky { background: linear-gradient(180deg,
+    #F8F4EE 0,
+    #F8F4EE calc(var(--section-y) + 110px),
+    #FFEBDD calc(var(--section-y) + 230px),
+    #FFC9A3 calc(var(--section-y) + 340px),
+    #F28B52 clamp(calc(var(--section-y) + 340px), calc(var(--section-y) + 450px), calc(100% - var(--section-y) - 190px)),
+    #C2410C calc(100% - var(--section-y) - 150px),
+    #4A1A08 calc(100% - var(--section-y) - 100px),
+    #140A05 calc(100% - var(--section-y) - 64px),
+    #140A05 calc(100% - var(--section-y) + 6px),
+    #7A2A0C calc(100% - var(--section-y) * .55),
+    #F25F1C calc(100% - var(--section-y) * .3),
+    #FFC9A3 calc(100% - var(--section-y) * .12),
+    #F8F4EE 100%); }
+}
+.gl__sky > i { display: none; }
+.gl__sky > .gl__grain { display: block; position: absolute; inset: 0; background-image: var(--grain); opacity: .16; mix-blend-mode: overlay; }
+
+/* ---------- Heading ---------- */
+.gl .gl__head { margin-bottom: clamp(36px, 5vw, 56px); }
+.gl__meta { display: none; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 9px;
+  font-family: var(--font-mono); font-variation-settings: normal; font-size: 12.5px; letter-spacing: .02em; color: var(--ink-900);
+  background: rgba(255,250,246,.74); box-shadow: inset 0 0 0 1px rgba(26,15,10,.08);
+  transition: background-color .6s var(--ease-io), color .6s var(--ease-io), box-shadow .6s var(--ease-io); }
+.gl__meta i { width: 7px; height: 7px; border-radius: 50%; background: var(--ember-500); box-shadow: 0 0 8px rgba(242,95,28,.6); }
+.gl__meta b { font-weight: 600; }
+
+/* ---------- Steps: stacked on phones, a row of four on desktop ---------- */
+.gl__steps { --gap: 20px; --pad: 22px; --num-top: 16px; display: grid; gap: var(--gap); max-width: 640px; margin: 0 auto; }
+.gl__step { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+.gl__num { grid-column: 1; grid-row: 1; position: relative; z-index: 2; width: 40px; height: 40px; margin-top: var(--num-top); border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--font-mono); font-variation-settings: normal; font-size: 14px; font-weight: 600; line-height: 1;
+  background: var(--ink-900); color: var(--text-inverse); }
+.gl__card { grid-column: 2; grid-row: 1; display: grid; gap: 10px; align-content: start; padding: 20px var(--pad) 22px; border-radius: 20px;
+  background: #fff; color: var(--ink-900); box-shadow: var(--e-card); }
+.gl__card h3 { color: inherit; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; }
+.gl__card p { color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.gl__mode { justify-self: start; margin-top: 4px; }
+
+/* Step 4, automation on: ink card lit by an ember glow, ember number */
+.gl__step:last-child .gl__card { background: var(--ink-900); color: var(--text-inverse);
+  box-shadow: 0 0 0 1px rgba(255,170,120,.2), 0 26px 60px -22px rgba(242,95,28,.62); }
+.gl__step:last-child .gl__card p { color: rgba(255,246,239,.76); }
+.gl__step:last-child .gl__num { background: var(--ember-500); color: var(--ink-900); box-shadow: 0 0 0 6px rgba(242,95,28,.16), 0 8px 22px -6px rgba(242,95,28,.65); }
+
+/* Connector: an ink line from one number to the next, with an ember spark at its leading edge */
+.gl__link { position: absolute; z-index: 1; left: 19px; top: calc(var(--num-top) + 20px); width: 2px; height: calc(100% + var(--gap)); pointer-events: none; }
+.gl__link::before { content: ''; position: absolute; inset: 0; border-radius: 2px; background: rgba(26,15,10,.14); }
+.gl__link > i { position: absolute; inset: 0; border-radius: 2px; background: var(--ink-900); clip-path: inset(0 0 calc((1 - var(--l, 1)) * 100%) 0); }
+.gl__link > i::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #FFC9A3, #F25F1C); opacity: 0; }
+.gl__link > b { position: absolute; inset: 0; transform: translate3d(0, calc((var(--l, 1) - 1) * 100%), 0);
+  opacity: calc(min(1, var(--l, 1) * 14) * min(1, (1 - var(--l, 1)) * 14)); }
+.gl__link > b::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+  background: var(--ember-500); box-shadow: 0 0 0 4px rgba(242,95,28,.18), 0 0 18px 4px rgba(242,95,28,.55); }
+/* On phones the third link runs into the night part of the band, so it warms from ink to ember as it goes */
+@media (max-width: 959px) {
+  .gl__step:nth-child(3) .gl__link::before { background: linear-gradient(180deg, rgba(26,15,10,.16), rgba(255,214,190,.3)); }
+  .gl__step:nth-child(3) .gl__link > i { background: linear-gradient(180deg, var(--ink-900), #C2410C 55%, var(--ember-500)); }
+}
+
+@media (min-width: 960px) {
+  .gl__steps { --gap: clamp(14px, 1.6vw, 24px); --pad: clamp(18px, 1.8vw, 26px); --num-top: 0px; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; align-items: stretch; }
+  .gl__step { grid-template-columns: none; grid-template-rows: auto 1fr; row-gap: 14px; }
+  .gl__num { grid-column: auto; grid-row: 1; margin-left: var(--pad); }
+  .gl__card { grid-column: auto; grid-row: 2; height: 100%; padding: var(--pad); }
+  .gl__link { left: calc(var(--pad) + 20px); top: 19px; width: calc(100% + var(--gap)); height: 2px; }
+  .gl__link > i { clip-path: inset(0 calc((1 - var(--l, 1)) * 100%) 0 0); }
+  .gl__link > b { transform: translate3d(calc((var(--l, 1) - 1) * 100%), 0, 0); }
+  .gl__link > b::after { left: auto; right: -5px; bottom: auto; top: 50%; margin: -5px 0 0; }
+}
+
+/* ---------- CTA: on the band it sits in the ember night ---------- */
+.gl__cta { margin-top: clamp(40px, 5vw, 56px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 20px; text-align: center; }
+.gl__cta p { color: rgba(255,240,228,.88); font-size: 15.5px; line-height: 1.45; max-width: 46ch; }
+.gl__cta .btn--primary { background: #fff; color: var(--ink-900); box-shadow: 0 10px 30px -12px rgba(242,95,28,.55); }
+.gl__cta .btn--primary:hover { background: var(--cream); }
+
+/* ---------- Flow + pinned: unlit until reached (only with JS and motion, so content is never hidden otherwise) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .gl__card { transition: background-color .6s var(--ease-io), box-shadow .6s var(--ease-io), transform .6s var(--ease-io), color .6s var(--ease-io); }
+  .js .gl__card p, .js .gl__card .chip { transition: color .6s var(--ease-io), background-color .6s var(--ease-io), box-shadow .6s var(--ease-io); }
+  .js .gl__num { transition: background-color .6s var(--ease-io), color .6s var(--ease-io), box-shadow .6s var(--ease-io), transform .6s var(--ease-io); }
+  .js .gl__link > i::after, .js .gl__link::before { transition: opacity .6s var(--ease-io), background-color .6s var(--ease-io); }
+
+  .js .gl__step:not(.is-lit) .gl__card { background: rgba(255,250,246,.6); color: var(--ink-900); box-shadow: inset 0 0 0 1px rgba(26,15,10,.16); }
+  .js .gl__step:not(.is-lit) .gl__card p { color: var(--ink-800); }
+  .js .gl__step:not(.is-lit) .gl__card .chip { background: transparent; color: var(--ink-900); box-shadow: inset 0 0 0 1px rgba(26,15,10,.3); }
+  .js .gl__step:not(.is-lit) .gl__num { background: rgba(255,250,246,.78); color: var(--ink-900); box-shadow: inset 0 0 0 1.5px rgba(26,15,10,.26); }
+
+  /* The step you are on lifts and its number turns ember: Tara's light is here now */
+  .js .gl__step.is-now .gl__card { transform: translate3d(0, -6px, 0); box-shadow: var(--e-lift); }
+  .js .gl__step:last-child.is-now .gl__card { box-shadow: 0 0 0 1px rgba(255,170,120,.24), 0 30px 70px -22px rgba(242,95,28,.72); }
+  .js .gl__step.is-now .gl__num { background: var(--ember-500); color: var(--ink-900); transform: scale(1.06);
+    box-shadow: 0 0 0 6px rgba(242,95,28,.16), 0 8px 22px -6px rgba(242,95,28,.65); }
+}
+
+/* ---------- Pinned sunrise ---------- */
+@media (min-width: 960px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .js .gl { height: 340svh;
+    --p: 0;
+    --r: clamp(0, var(--p) / .56, 1);                 /* sun rise, half-up by step 3 */
+    --re: calc(var(--r) * (2 - var(--r)));            /* ease-out */
+    --d: clamp(0, (var(--p) - .2) / .3, 1);           /* stage warms to dawn */
+    --n: clamp(0, (var(--p) - .68) / .08, 1);         /* ember night, half way at step 4 */
+    --sy: calc(30 - 30 * var(--re) + 16 * var(--n));  /* sun centre below the bottom edge, % of its size */
+    --ss: calc(.62 + .43 * var(--re) + .1 * var(--n));
+    --ho: calc((.5 + .5 * var(--re)) * (1 - .85 * var(--n)));
+    --co: calc((.25 + .75 * var(--re)) * (1 - .2 * var(--n))); }
+  .js .gl__stage { position: sticky; top: 0; height: 100svh; padding: clamp(84px, 12svh, 112px) 0 clamp(20px, 3.6svh, 36px); container-type: inline-size; contain: layout paint; }
+  .js .gl__inner { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: clamp(16px, 3svh, 32px); }
+
+  .js .gl__sky { background: var(--cream); }
+  .js .gl__sky > i { display: block; position: absolute; }
+  .js .gl__dawn, .js .gl__night, .js .gl__floor { will-change: opacity; }
+  .js .gl__dawn { inset: 0; background: linear-gradient(180deg, #FFF3E9 0%, #FFE4CF 50%, #FFC9A3 100%); opacity: var(--d); }
+  .js .gl__night { inset: 0; opacity: var(--n);
+    background: radial-gradient(80% 60% at 50% 100%, rgba(242,95,28,.85), rgba(194,65,12,.45) 40%, rgba(122,42,12,0) 72%),
+      radial-gradient(55% 40% at 88% -8%, rgba(255,122,46,.16), rgba(255,122,46,0) 70%),
+      linear-gradient(180deg, #140A05 0%, #1C0D06 55%, #2A1309 100%); }
+  .js .gl__sun { left: 50%; top: 100%; width: max(900px, 92cqw); aspect-ratio: 1; will-change: transform;
+    transform: translate3d(-50%, calc(-50% + var(--sy) * 1%), 0) scale(var(--ss)); }
+  .js .gl__halo, .js .gl__core { position: absolute; display: block; border-radius: 50%; will-change: opacity; }
+  .js .gl__halo { inset: 8%; background: var(--peach); filter: blur(6cqw); opacity: var(--ho); }
+  .js .gl__core { inset: 24%; background: #E8500E; filter: blur(4.5cqw); opacity: var(--co); }
+  /* Night ends in a soft floor of cream so the stage hands over to the next section without an edge */
+  .js .gl__floor { left: 0; right: 0; bottom: 0; height: 24%; opacity: var(--n);
+    background: linear-gradient(180deg, rgba(248,244,238,0) 0%, rgba(255,201,163,.55) 50%, #F8F4EE 100%); }
+  .js .gl__grain { inset: 0; opacity: .2; }
+
+  .js .gl__head { margin-bottom: 0; gap: clamp(10px, 1.8svh, 18px); }
+  .js .gl__head .h2 { font-size: clamp(30px, 3.3vw, 46px); transition: color .35s var(--ease-io); }
+  .js .gl__meta { display: inline-flex; }
+  .js .gl__steps { align-self: center; }
+
+  .js .gl__cta { margin-top: 0; }
+  .js .gl__cta p { padding: 8px 14px; border-radius: 12px; color: var(--ink-900); background: rgba(255,250,246,.74);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .js .gl__cta .btn--primary { background: var(--ink-900); color: var(--text-inverse); box-shadow: 0 8px 20px -12px rgba(26,15,10,.6); }
+  .js .gl__cta .btn--primary:hover { background: var(--ink-800); }
+
+  /* Step 4: automation is on, the stage is ember night */
+  .js .gl[data-step="4"] .gl__head .h2 { color: var(--text-inverse); }
+  .js .gl[data-step="4"] .gl__meta { background: rgba(26,15,10,.42); color: var(--text-inverse); box-shadow: inset 0 0 0 1px rgba(255,240,228,.14);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .js .gl[data-step="4"] .gl__step:not(:last-child) .gl__num { box-shadow: 0 0 0 1px rgba(255,214,190,.38); }
+  .js .gl[data-step="4"] .gl__link::before { background: rgba(255,214,190,.22); }
+  .js .gl[data-step="4"] .gl__link > i::after { opacity: 1; }
+}
+
+/* ---------- v2: step 4 is full sunrise in ember, not night (user: no dark background) ---------- */
+.gl__sky { background: linear-gradient(180deg, #F8F4EE 0, #F8F4EE calc(var(--section-y) + 120px), #FFEBDD calc(var(--section-y) + 260px),
+  #FFC9A3 45%, #F79A62 72%, #FFC9A3 calc(100% - var(--section-y) * .4), #F8F4EE 100%) !important; }
+.gl__cta p { color: var(--ink-900); }
+.gl__step:last-child .gl__card { background: #fff; color: var(--ink-900); box-shadow: 0 0 0 1.5px var(--ember-500), 0 26px 60px -22px rgba(242,95,28,.62); }
+.gl__step:last-child .gl__card p { color: var(--ink-2); }
+@media (min-width: 960px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .js .gl .gl__sky { background: var(--cream) !important; }
+  .js .gl__night { background: radial-gradient(90% 70% at 50% 100%, #FF7A2E 0%, #F79A62 38%, #FFC9A3 70%, #FFE4CF 100%); }
+  .js .gl__floor { background: linear-gradient(180deg, rgba(248,244,238,0) 0%, rgba(255,228,207,.6) 50%, #F8F4EE 100%); }
+  .js .gl[data-step="4"] .gl__head .h2 { color: var(--ink-900); }
+  .js .gl[data-step="4"] .gl__meta { background: rgba(255,250,246,.8); color: var(--ink-900); box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); }
+  .js .gl[data-step="4"] .gl__step:not(:last-child) .gl__num { box-shadow: none; }
+  .js .gl[data-step="4"] .gl__link::before { background: rgba(26,15,10,.14); }
+  .js .gl[data-step="4"] .gl__link > i::after { opacity: 0; }
+  .js .gl__step:last-child.is-now .gl__card { box-shadow: 0 0 0 1.5px var(--ember-500), 0 30px 70px -22px rgba(242,95,28,.72); }
+}

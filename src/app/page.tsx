@@ -4,10 +4,14 @@ import { Icon } from '@/components/ui/Icon'
 import { DemoButton, Pill } from '@/components/ui/bits'
 import { SiteFooter } from '@/components/ui/footer'
 import { FaqList, Nav, RevealObserver } from '@/components/ui/client'
-import { CompareLists, FeatureSubs, Timeline } from '@/components/ui/story'
+import { CompareLists, FeatureSubs } from '@/components/ui/story'
+import { GoLive } from '@/components/ui/golive'
+import { SunriseCta } from '@/components/ui/sunrise'
+import { ClaimRecordCard } from '@/components/ui/proof'
 import { ChannelsMedia, DecisionMedia, HeroMedia, ReviewMedia, TroubleshootMedia } from '@/components/motion/MediaScenes'
 import { IndustryArt } from '@/components/motion/products'
-import { capabilities, controls, faqs, features, industries, teams } from '@/content/home'
+import { capabilities, faqs, features, industries, teams } from '@/content/home'
+import './system.css'
 
 const stagger = (i: number) => ({ '--i': i }) as CSSProperties
 
@@ -37,7 +41,7 @@ export default function Home() {
 
       <main id="main">
         {/* ---------- Hero ---------- */}
-        <section className="hero" aria-labelledby="hero-title">
+        <section className="hero hero--center hero--dusk" data-nav-dark="0.5" aria-labelledby="hero-title">
           <div className="container hero__grid">
             <div className="hero__copy">
               <Pill>AI agent for warranty claims processing</Pill>
@@ -71,14 +75,14 @@ export default function Home() {
                 </div>
               </li>
               <li className="trust__item">
-                <span className="trust__icon"><Icon name="file" size={22} /></span>
+                <span className="trust__icon"><Icon name="fileCheck" size={22} /></span>
                 <div>
                   <b>Every decision has a saved record</b>
                   <span>Each claim stores the receipt and serial number checked, the rule applied and who approved it</span>
                 </div>
               </li>
               <li className="trust__item">
-                <span className="trust__icon"><Icon name="layers" size={22} /></span>
+                <span className="trust__icon"><Icon name="graduationCap" size={22} /></span>
                 <div>
                   <b>Trained on warranty claims data</b>
                   <span>Real warranty claims processing data, not generic support chats</span>
@@ -121,7 +125,7 @@ export default function Home() {
                   <h2 id={`${f.id}-title`} className="h2 h2--feature">{f.title}</h2>
                   <FeatureSubs id={f.id} subs={f.subs} />
                 </div>
-                <div className="fpanel__visual">
+                <div className="fpanel__visual art">
                   {f.id === 'conversations' && <ChannelsMedia />}
                   {f.id === 'troubleshooting' && <TroubleshootMedia />}
                   {f.id === 'decisions' && <DecisionMedia />}
@@ -174,21 +178,21 @@ export default function Home() {
                 <p>Learned from thousands of real warranty claims and support conversations.</p>
                 <ul className="flow3__chips"><li>Warranty terms</li><li>Proof-of-purchase checks</li><li>Common faults</li><li>How similar claims ended</li></ul>
               </div>
-              <span className="flow3__op" aria-hidden="true">+</span>
+              <span className="flow3__op" aria-hidden="true"><b>+</b><small>combined with</small></span>
               <div className="flow3__step flow3__step--you">
                 <span className="flow3__tag"><i />What you add</span>
                 <h3>Your products and your rules</h3>
                 <p>Your product manuals, warranty policy and past claim decisions, added when you set Tara up.</p>
                 <ul className="flow3__chips"><li>Product manuals</li><li>Warranty policy</li><li>Past decisions</li></ul>
               </div>
-              <span className="flow3__op" aria-hidden="true">=</span>
+              <span className="flow3__op" aria-hidden="true"><b>=</b><small>gives you</small></span>
               <div className="flow3__step flow3__step--out">
                 <span className="flow3__tag"><i />Tara uses both</span>
                 <h3>Answers that fit your products and your policy</h3>
                 <div className="flow3__eg">
                   <q>My kettle stopped heating. I bought it 14 months ago.</q>
-                  <span className="flow3__src flow3__src--know">Known fault: failed heating element</span>
-                  <span className="flow3__src flow3__src--you">Your policy: kettles have a 2-year warranty</span>
+                  <span className="flow3__src flow3__src--know"><em>Tara knows</em>Known fault: failed heating element</span>
+                  <span className="flow3__src flow3__src--you"><em>You added</em>Your policy: kettles have a 2-year warranty</span>
                   <b>Tara recommends a replacement and follows your approval rules</b>
                 </div>
               </div>
@@ -197,19 +201,7 @@ export default function Home() {
         </section>
 
         {/* ---------- Go live ---------- */}
-        <section id="go-live" className="section section--band" aria-labelledby="gl-title">
-          <div className="container">
-            <div className="section-head section-head--center reveal">
-              <Pill>Warranty support automation setup</Pill>
-              <h2 id="gl-title" className="h2">Start automating warranty claims in four steps</h2>
-            </div>
-            <Timeline />
-            <div className="tl-cta reveal">
-              <DemoButton />
-              <p>You stay in recommend-only mode until you choose to switch automation on.</p>
-            </div>
-          </div>
-        </section>
+        <GoLive />
 
         {/* ---------- Control ---------- */}
         <section id="control" className="section" aria-labelledby="ct-title">
@@ -222,38 +214,7 @@ export default function Home() {
                 every decision can be traced.
               </p>
             </div>
-            <div className="sec reveal">
-              <div className="sec__visual">
-                <div className="rec" aria-label="Example: one warranty claim record, showing each control in practice">
-                  <div className="rec__top">
-                    <span className="rec__app"><Icon name="inbox" size={15} />Claim record in your helpdesk</span>
-                  </div>
-                  <div className="rec__title">
-                    <b>E-bike battery claim</b>
-                    <span className="rec__id">#4182</span>
-                  </div>
-                  <ul className="rec__log">
-                    {controls.map((c) => (
-                      <li key={c.title}>
-                        <span className="rec__ic"><Icon name={c.icon} size={16} /></span>
-                        <span><small>{c.short}</small>{c.example}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <ul className="sec__list">
-                {controls.map((c) => (
-                  <li key={c.title}>
-                    <span className="sec__icon"><Icon name={c.icon} size={20} /></span>
-                    <div>
-                      <h3>{c.title}</h3>
-                      <p>{c.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ClaimRecordCard />
             <div className="center-link reveal">
               <Link href="/security" className="text-link">Read about security and compliance <Icon name="arrowRight" size={16} /></Link>
             </div>
@@ -293,7 +254,7 @@ export default function Home() {
             <ul className="teams reveal">
               {teams.map((t, i) => (
                 <li key={t.role} className="team">
-                  <span className="team__icon"><Icon name={(['users', 'shield', 'chart', 'search'] as const)[i]} size={20} /></span>
+                  <span className="team__icon"><Icon name={(['users', 'shieldCheck', 'chartColumn', 'search'] as const)[i]} size={20} /></span>
                   <h3>{t.role}</h3>
                   <p>{t.body}</p>
                 </li>
@@ -314,23 +275,10 @@ export default function Home() {
         </section>
 
         {/* ---------- Final CTA ---------- */}
-        <section id="cta" className="cta" aria-labelledby="cta-title">
-          <div className="container">
-            <div className="cta__card cta__card--ember reveal">
-              <h2 id="cta-title" className="h2 h2--cta">See how Tara handles a real warranty claim</h2>
-              <p className="lead">
-                A 30-minute demo: one claim from first message to decision, an exception handed to your team, and the analytics view.
-              </p>
-              <div className="hero__actions" style={{ justifyContent: 'center' }}>
-                <DemoButton />
-                <Link href="/how-it-works" className="btn btn--secondary">See how Tara works</Link>
-              </div>
-            </div>
-          </div>
-        </section>
+        <SunriseCta />
       </main>
 
-      <SiteFooter />
+      <SiteFooter seamless />
     </>
   )
 }

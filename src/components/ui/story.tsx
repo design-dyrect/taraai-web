@@ -239,18 +239,26 @@ export function Timeline() {
   }, [])
 
   const prog = still ? 1 : p
-  const reached = Math.floor(prog * steps.length + 0.35)
+  // Scroll walks through the steps: each card lights up, then a line draws to the next one.
+  // seg runs 0..4; card i is on once seg passes i + 0.2, the link after it fills between i + 0.35 and i + 1.15.
+  const seg = prog * (steps.length + 0.3)
+  const clamp = (v: number) => Math.max(0, Math.min(1, v))
   return (
-    <ol ref={ref} className="tl" style={{ '--p': prog } as CSSProperties}>
-      <span className="tl__rail" aria-hidden="true"><i /></span>
-      {steps.map((s, i) => (
-        <li key={s.title} className={`tl__step${i < reached ? ' is-on' : ''}`}>
-          <span className="tl__dot">{i + 1}</span>
-          <span className={`tl__phase tl__phase--${i < 2 ? 'setup' : i === 2 ? 'rec' : 'auto'}`}>{i < 2 ? 'Setup' : i === 2 ? 'Recommend only' : 'Automated'}</span>
-          <h3>{s.title}</h3>
-          <p>{s.body}</p>
-        </li>
-      ))}
+    <ol ref={ref} className="tl tl--chain">
+      {steps.map((s, i) => {
+        const on = seg >= i + 0.2
+        const link = clamp((seg - (i + 0.35)) / 0.8)
+        return (
+          <li key={s.title} className={`tl__step${on ? ' is-on' : ''}`}>
+            <span className="tl__dot">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+            {i < steps.length - 1 && (
+              <span className="tl__link" aria-hidden="true" style={{ '--l': link } as CSSProperties}><i /></span>
+            )}
+          </li>
+        )
+      })}
     </ol>
   )
 }

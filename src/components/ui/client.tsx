@@ -8,10 +8,49 @@ import { nav, faqs } from '@/content/home'
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
+  const [onDark, setOnDark] = useState(false)
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const f = () => setScrolled(window.scrollY > 8)
+    // The nav switches to dark glass while it floats over the dark top of a dusk hero ([data-nav-dark]),
+    // and to light glass once it reaches the cream page.
+    const f = () => {
+      setScrolled(window.scrollY > 8)
+      let d = false
+      document.querySelectorAll<HTMLElement>('[data-nav-dark]').forEach((el) => {
+        const r = el.getBoundingClientRect()
+        const share = Number(el.dataset.navDark) || 0.5
+        if (r.top < 44 && r.top + r.height * share > 44) d = true
+      })
+      setOnDark(d)
+    }
+    // Hero headlines: wrap each word so it can rise out of a clipped line on load
+    let w = 0
+    const splitText = (node: Node) => {
+      if (node.nodeType === 3) {
+        const parts = (node.textContent || '').split(/(\s+)/)
+        const frag = document.createDocumentFragment()
+        for (const part of parts) {
+          if (!part) continue
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue }
+          const outer = document.createElement('span'); outer.className = 'split-word'
+          const inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--w', String(w++))
+          outer.appendChild(inner); frag.appendChild(outer)
+        }
+        node.parentNode?.replaceChild(frag, node)
+      } else if (node.nodeType === 1 && !(node as HTMLElement).classList.contains('split-word')) {
+        Array.from(node.childNodes).forEach(splitText)
+      }
+    }
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll<HTMLElement>('.hero .h1, .page-hero .h1').forEach((h) => {
+        if (h.dataset.split) return
+        h.dataset.split = '1'; w = 0
+        h.setAttribute('aria-label', h.textContent || '')
+        Array.from(h.childNodes).forEach(splitText)
+        h.classList.add('is-split')
+      })
+    }
     f()
     window.addEventListener('scroll', f, { passive: true })
     return () => window.removeEventListener('scroll', f)
@@ -23,7 +62,7 @@ export function Nav() {
 
   return (
     <>
-      <header className={`nav${scrolled ? ' is-scrolled' : ''}`}>
+      <header className={`nav${scrolled ? ' is-scrolled' : ''}${onDark ? ' nav--on-dark' : ''}`}>
         <div className="container nav__inner">
           <Logo />
           <nav className="nav__links" aria-label="Main">

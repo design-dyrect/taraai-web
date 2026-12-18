@@ -3,6 +3,7 @@ import { DEMO_URL, Pill } from '@/components/ui/bits'
 import { Nav } from '@/components/ui/client'
 import { SiteFooter } from '@/components/ui/footer'
 import '../pages.css'
+import '../system.css'
 
 const title = 'Privacy Policy | Tara'
 const description = 'How Tara collects and uses personal information on this website, including when you book a demo.'
@@ -14,7 +15,7 @@ export default function PrivacyPage() {
     <>
       <Nav />
       <main id="main">
-        <section className="page-hero" aria-labelledby="privacy-title">
+        <section className="page-hero" data-nav-dark="0.55" aria-labelledby="privacy-title">
           <div className="container page-hero__inner">
             <Pill>Privacy</Pill>
             <h1 id="privacy-title" className="h1">Privacy policy</h1>

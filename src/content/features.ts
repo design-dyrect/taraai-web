@@ -133,12 +133,12 @@ export const sections: readonly Section[] = [
 ]
 
 export const platform = [
-  { icon: 'file', title: 'Audit trail on every claim', text: 'Evidence, guardrail applied, decision and reviewer, recorded and explainable.' },
-  { icon: 'plug', title: 'Works with your helpdesk, CRM and warranty system', text: 'Tara works inside the tools your team already uses.' },
-  { icon: 'lock', title: 'Your data stays in your systems', text: 'Claim and customer records stay in the helpdesk and warranty system you use today.' },
-  { icon: 'book', title: 'Trained on real warranty claims', text: 'Thousands of warranty conversations and claims across product categories, plus your own manuals, policies and past decisions.' },
-  { icon: 'scale', title: 'Consistent across channels', text: 'The same rules and the same outcome wherever the product was bought.' },
-  { icon: 'shield', title: 'Consumer rights come first', text: 'Local consumer law sits above any automated decision, and any claim type can require human review.' },
+  { icon: 'fileCheck', title: 'Audit trail on every claim', text: 'Evidence, guardrail applied, decision and reviewer, recorded and explainable.' },
+  { icon: 'workflow', title: 'Works with your helpdesk, CRM and warranty system', text: 'Tara works inside the tools your team already uses.' },
+  { icon: 'database', title: 'Your data stays in your systems', text: 'Claim and customer records stay in the helpdesk and warranty system you use today.' },
+  { icon: 'graduationCap', title: 'Trained on real warranty claims', text: 'Thousands of warranty conversations and claims across product categories, plus your own manuals, policies and past decisions.' },
+  { icon: 'globe', title: 'Consistent across channels', text: 'The same rules and the same outcome wherever the product was bought.' },
+  { icon: 'shieldCheck', title: 'Consumer rights come first', text: 'Local consumer law sits above any automated decision, and any claim type can require human review.' },
 ] as const
 
 export const compare = {

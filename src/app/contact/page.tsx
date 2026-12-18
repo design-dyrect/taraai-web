@@ -4,6 +4,7 @@ import { DemoButton, Pill } from '@/components/ui/bits'
 import { Nav } from '@/components/ui/client'
 import { SiteFooter } from '@/components/ui/footer'
 import '../pages.css'
+import '../system.css'
 
 const title = 'Contact Tara | AI Agent for Warranty Claims'
 const description = 'Book a demo with the Tara team to see how an AI agent handles your warranty claims, and get answers to your questions about setup, guardrails and security.'
@@ -40,7 +41,7 @@ export default function ContactPage() {
     <>
       <Nav />
       <main id="main">
-        <section className="page-hero" aria-labelledby="contact-title">
+        <section className="page-hero" data-nav-dark="0.55" aria-labelledby="contact-title">
           <div className="container page-hero__inner">
             <Pill>Contact</Pill>
             <h1 id="contact-title" className="h1">Talk to the Tara team</h1>

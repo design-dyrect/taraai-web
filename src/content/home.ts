@@ -113,12 +113,12 @@ export const features = [
 ] as const
 
 export const capabilities = [
-  { icon: 'wrench', title: 'Guided repair, replacement and return', body: 'After a decision, Tara guides customers through repair, replacement or return steps, so nothing stalls between approval and resolution.' },
-  { icon: 'chart', title: 'Warranty claims analytics by product', body: 'See claim volumes, decisions, exception rates and the faults behind them by product and model.' },
-  { icon: 'eye', title: 'Your team reviews exceptions, not every ticket', body: 'Your team reviews exceptions and trends instead of every ticket, and sees what Tara decided and why.' },
-  { icon: 'file', title: 'An audit trail for every decision', body: 'Each claim records the evidence, the guardrail applied, the decision and who reviewed it.' },
-  { icon: 'plug', title: 'Works with your helpdesk, CRM and warranty system', body: 'Connects to the helpdesk, CRM and warranty system your team already uses.' },
-  { icon: 'scale', title: 'The same decision wherever the product was bought', body: 'Similar claims get similar outcomes, wherever the product was bought and whoever the customer is.' },
+  { icon: 'packageCheck', title: 'Guided repair, replacement and return', body: 'After a decision, Tara guides customers through repair, replacement or return steps, so nothing stalls between approval and resolution.' },
+  { icon: 'chartColumn', title: 'Warranty claims analytics by product', body: 'See claim volumes, decisions, exception rates and the faults behind them by product and model.' },
+  { icon: 'userCheck', title: 'Your team reviews exceptions, not every ticket', body: 'Your team reviews exceptions and trends instead of every ticket, and sees what Tara decided and why.' },
+  { icon: 'fileCheck', title: 'An audit trail for every decision', body: 'Each claim records the evidence, the guardrail applied, the decision and who reviewed it.' },
+  { icon: 'workflow', title: 'Works with your helpdesk, CRM and warranty system', body: 'Connects to the helpdesk, CRM and warranty system your team already uses.' },
+  { icon: 'globe', title: 'The same decision wherever the product was bought', body: 'Similar claims get similar outcomes, wherever the product was bought and whoever the customer is.' },
 ]
 
 export const steps = [
@@ -130,11 +130,11 @@ export const steps = [
 
 export const controls = [
   {
-    icon: 'lock', title: 'Your data stays in your systems', short: 'Where it is stored', example: 'Your helpdesk and warranty system, nowhere else',
+    icon: 'database', title: 'Your data stays in your systems', short: 'Where it is stored', example: 'Your helpdesk and warranty system, nowhere else',
     body: 'Tara connects to the helpdesk, CRM and warranty system you already use, so customer and claim records stay where they are today.',
   },
   {
-    icon: 'message', title: 'Customers know they are talking to AI', short: 'What the customer was told', example: '\u201cYou\u2019re speaking with Tara, an AI agent\u201d',
+    icon: 'bot', title: 'Customers know they are talking to AI', short: 'What the customer was told', example: '\u201cYou\u2019re speaking with Tara, an AI agent\u201d',
     body: "Customers are told they're speaking with an AI agent at the start of every chat, call and video.",
   },
   {
@@ -142,7 +142,7 @@ export const controls = [
     body: 'You choose what Tara can decide on its own, and local consumer rights sit above any automated decision.',
   },
   {
-    icon: 'file', title: 'Every decision on record', short: 'Audit trail', example: 'Receipt, photos, decision and reviewer saved',
+    icon: 'fileCheck', title: 'Every decision on record', short: 'Audit trail', example: 'Receipt, photos, decision and reviewer saved',
     body: 'Each claim keeps its evidence, the guardrail applied, the decision and who reviewed it, so any outcome can be traced and explained.',
   },
 ] as const

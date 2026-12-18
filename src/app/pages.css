@@ -1,5 +1,5 @@
 /* Simple pages: contact, privacy, terms */
-.page-hero { padding: 72px 0 64px; background: var(--band-hero); }
+.page-hero { padding: 72px 0 64px; background: var(--sand); }
 .page-hero__inner { display: grid; gap: 20px; max-width: 760px; }
 .page-hero .lead { max-width: 640px; }
 .page-hero small { font-size: 14px; color: var(--ink-3); }

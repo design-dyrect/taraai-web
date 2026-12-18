@@ -9,6 +9,7 @@ import { FeatureMenu, FeatureScene, HeroScene } from '@/components/features/scen
 import { FeatureSubs } from '@/components/ui/story'
 import { compare, featureFaqs, hero, platform, sections } from '@/content/features'
 import './features.css'
+import '../system.css'
 
 const title = 'Automated Warranty Claims Processing Features | Tara'
 const description =
@@ -48,7 +49,7 @@ export default function FeaturesPage() {
 
       <main id="main" className="fp">
         {/* ---------- Hero ---------- */}
-        <section className="hero hero--features" aria-labelledby="hero-title">
+        <section className="hero hero--features" data-nav-dark="0.55" aria-labelledby="hero-title">
           <div className="container hero__grid">
             <div className="hero__copy">
               <Pill>{hero.pill}</Pill>
@@ -82,7 +83,7 @@ export default function FeaturesPage() {
                     <h2 id={`${s.id}-title`} className="h2 h2--feature">{s.title}</h2>
                     <FeatureSubs id={s.id} subs={s.subs} />
                   </div>
-                  <div className="fpanel__visual"><FeatureScene scene={s.scene} /></div>
+                  <div className="fpanel__visual art"><FeatureScene scene={s.scene} /></div>
                 </article>
               ))}
             </div>

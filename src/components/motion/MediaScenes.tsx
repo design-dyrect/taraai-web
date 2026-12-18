@@ -40,8 +40,9 @@ function Status({ show, children }: { show: boolean; children: ReactNode }) {
 }
 
 /** Call timer that ticks while the scene is on screen. */
-function useCallTimer(from: number, running = true) {
+function useCallTimer(from: number, running = true, reset = false) {
   const [t, setT] = useState(from)
+  useEffect(() => { if (reset && !running) setT(from) }, [reset, running, from])
   useEffect(() => {
     if (!running) return
     const id = window.setInterval(() => setT((v) => (v >= from + 59 ? from : v + 1)), 1000)
@@ -74,9 +75,9 @@ function Outcome({ show, title, sub, icon = 'check' }: { show: boolean; title: s
 /* ---------- Hero: customer shows the fault to Tara on a live video call; fixed on the call ---------- */
 const HERO_T = [3400, 800, 3800]
 export function HeroMedia() {
-  const { step, setVisible } = useLoop(HERO_T, 2)
+  const { step, setVisible, visible } = useLoop(HERO_T, 2)
   const ended = step >= 2
-  const time = useCallTimer(83, !ended)
+  const time = useCallTimer(83, visible && !ended, step === 0)
   return (
     <MediaStage
       className="mx-hero"

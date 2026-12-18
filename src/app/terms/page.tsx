@@ -4,6 +4,7 @@ import { Pill } from '@/components/ui/bits'
 import { Nav } from '@/components/ui/client'
 import { SiteFooter } from '@/components/ui/footer'
 import '../pages.css'
+import '../system.css'
 
 const title = 'Terms of Use | Tara'
 const description = 'The terms that apply when you use the Tara website.'
@@ -15,7 +16,7 @@ export default function TermsPage() {
     <>
       <Nav />
       <main id="main">
-        <section className="page-hero" aria-labelledby="terms-title">
+        <section className="page-hero" data-nav-dark="0.55" aria-labelledby="terms-title">
           <div className="container page-hero__inner">
             <Pill>Terms</Pill>
             <h1 id="terms-title" className="h1">Terms of use</h1>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 /**
  * A real video (or photo) of a customer, with icon-only motion graphics floating above it.
@@ -26,7 +26,7 @@ export function MediaStage({
   ratio?: string
   label: string
   className?: string
-  onVisible?: (visible: boolean) => void
+  onVisible?: (visible: boolean, gone?: boolean) => void
   /** Play only this part of the clip, in seconds: [start, end]. */
   clip?: [number, number]
   children?: ReactNode
@@ -47,15 +47,18 @@ export function MediaStage({
     const el = wrap.current
     if (!el) return
     const nearIo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); nearIo.disconnect() } }, { rootMargin: '600px 0px' })
+    // A scene counts as "in view" only once most of it is on screen, so its story starts when the visitor can
+    // actually watch it (not while just its top edge peeks in below the hero). Leaving the screen resets it.
     const visIo = new IntersectionObserver(([e]) => {
       const v = vid.current
-      visible.current = e.isIntersecting
-      if (e.isIntersecting) setShown(true)
-      onVisible?.(e.isIntersecting)
+      const inView = e.isIntersecting && (e.intersectionRatio >= 0.6 || e.intersectionRect.height >= innerHeight * 0.6)
+      visible.current = inView
+      if (e.intersectionRatio > 0.15) setShown(true)
+      onVisible?.(inView, !e.isIntersecting)
       if (!v || reduced) return
-      if (e.isIntersecting) v.play().catch(() => {})
+      if (inView) v.play().catch(() => {})
       else v.pause()
-    }, { threshold: 0.2 })
+    }, { threshold: [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9] })
     nearIo.observe(el)
     visIo.observe(el)
     return () => { nearIo.disconnect(); visIo.disconnect() }
@@ -148,5 +151,7 @@ export function useLoop(timings: number[], end: number) {
     const t = window.setTimeout(() => setStep((s) => (s + 1) % timings.length), timings[step])
     return () => window.clearTimeout(t)
   }, [step, visible, still, timings])
-  return { step: still ? end : step, setVisible }
+  // Start from the first beat each time the scene comes back on screen
+  const onVisible = useCallback((v: boolean, gone?: boolean) => { setVisible(v); if (gone) setStep(0) }, [])
+  return { step: still ? end : step, setVisible: onVisible, visible }
 }
